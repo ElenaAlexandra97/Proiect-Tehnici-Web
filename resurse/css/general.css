@@ -5,6 +5,7 @@ html {
 
 body {
     font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
     --culoare-principala: #2563EB;
     --culoare-highlight: #4267B8;
     --culoare-border: #4A5D85;
@@ -31,6 +32,13 @@ body {
     --umbra-rand-impar: var(--culoare-principala);
 
     --culoare-hover-tabel: var(--culoare-background-secundar);
+
+    /* Culori pentru formulele MathML */
+
+    --culoare-variabile-math: var(--culoare-rand-impar);
+    --culoare-operatori-math: var(--culoare-text);
+    --culoare-numere-math: var(--culoare-text);
+    --culoare-rezultat-math: var(--culoare-rand-impar);
 }
 
 header {
@@ -533,4 +541,67 @@ header h1 i {
 #link-top:hover #triunghi {
     transform: translateY(-0.4rem);
     border-bottom-color: var(--culoare-principala);
+}
+
+/* ---------------- Bonus MathML ---------------- */
+
+#entropie-parola math {
+    display: block;
+
+    background-color: var(--culoare-background);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+
+    padding: var(--padding-zone);
+    margin: 1rem 0;
+
+    font-size: 1.2rem;
+    text-align: center;
+
+    box-shadow: inset 0 0 0.5rem var(--culoare-border);
+}
+
+/* Variabile matematice */
+
+#entropie-parola math mi {
+    color: var(--culoare-variabile-math);
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* Operatori matematici */
+
+#entropie-parola math mo {
+    color: var(--culoare-operatori-math);
+    font-weight: bold;
+}
+
+/* Valori numerice */
+
+#entropie-parola math mn {
+    color: var(--culoare-numere-math);
+    font-style: normal;
+}
+
+/* Indici si puteri */
+
+#entropie-parola math msub > :nth-child(2),
+#entropie-parola math msup > :nth-child(2) {
+    color: var(--culoare-variabile-math);
+    font-weight: bold;
+}
+
+/* Text explicativ din formula */
+
+#entropie-parola math mtext {
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+/* Evidentierea rezultatului final */
+
+#entropie-parola math:last-of-type > mn:last-of-type {
+    color: var(--culoare-rezultat-math);
+    font-weight: bold;
+    font-size: 1.3em;
 }
