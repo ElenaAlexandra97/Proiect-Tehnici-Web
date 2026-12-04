@@ -41,3 +41,9 @@ body *::after {
 #continut-divers {
     gap: 1rem;
 }
+
+/* Scrollbar orizontal pentru tabel pe mobil */
+
+#tab-orar {
+    min-width: 600px;
+}

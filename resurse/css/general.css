@@ -22,6 +22,15 @@ body {
 
     background-color: var(--culoare-background);
     color: var(--culoare-text);
+
+    /* Culori pentru tabel */
+    --culoare-rand-par: var(--culoare-text);
+    --culoare-rand-impar: #A8C5FF;
+
+    --umbra-rand-par: var(--culoare-highlight);
+    --umbra-rand-impar: var(--culoare-principala);
+
+    --culoare-hover-tabel: var(--culoare-background-secundar);
 }
 
 header {
@@ -185,12 +194,15 @@ object {
 #tab-orar {
     width: 100%;
     table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
 }
 
 #tab-orar td,
 #tab-orar th {
     padding: 0.5rem;
     overflow-wrap: anywhere;
+
 }
 
 /* Dimensiuni relative pentru text */
@@ -251,6 +263,26 @@ small {
 #despre figcaption {
     text-align: left;
     margin-top: 0.5rem;
+}
+
+/* Stilizarea randurilor impare */
+
+#tab-orar tbody tr:nth-child(odd) {
+    color: var(--culoare-rand-impar);
+    box-shadow: inset 0 0 0.5rem var(--umbra-rand-impar);
+}
+
+/* Stilizarea randurilor pare */
+
+#tab-orar tbody tr:nth-child(even) {
+    color: var(--culoare-rand-par);
+    box-shadow: inset 0 0 0.5rem var(--umbra-rand-par);
+}
+
+/* Celulele nu au fundal propriu */
+
+#tab-orar tbody td {
+    background-color: transparent;
 }
 
 #despre p a {
@@ -340,4 +372,64 @@ header h1 i {
     font-size: 1em;
     margin-right: 0.5rem;
     display: inline-block;
+}
+
+/* Bordurile celulelor din tabel */
+
+#tab-orar td {
+    border: 1px solid var(--culoare-border);
+}
+
+/* Bordurile celulelor din antet */
+
+#tab-orar thead th {
+    border: 3px solid var(--culoare-border);
+}
+
+/* Tranzitie pentru fundalul randurilor */
+
+#tab-orar tr {
+    transition: background-color 0.75s linear;
+}
+
+/* Tranzitie pentru dimensiunea textului */
+
+#tab-orar td,
+#tab-orar th {
+    font-size: 1rem;
+    transition: font-size 0.75s linear;
+}
+
+/* Efect hover pe randurile tabelului */
+
+#tab-orar tr:hover {
+    background-color: var(--culoare-hover-tabel);
+}
+
+#tab-orar tr:hover td,
+#tab-orar tr:hover th {
+    font-size: 1.2rem;
+}
+
+/* Fundalul antetului este aplicat pe rand, nu pe celule */
+
+#tab-orar thead tr {
+    background-color: var(--culoare-principala);
+}
+
+#tab-orar th {
+    background-color: transparent;
+}
+
+#tab-orar thead tr:hover {
+    background-color: var(--culoare-hover-tabel);
+}
+
+/* Containerul tabelului */
+
+#container-tabel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
