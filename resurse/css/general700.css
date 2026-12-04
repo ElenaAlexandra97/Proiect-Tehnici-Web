@@ -47,3 +47,23 @@ body *::after {
 #tab-orar {
     min-width: 600px;
 }
+
+/* stilizare-taburi - ecran mic */
+
+.taburi-iframe {
+    gap: 0.2rem;
+}
+
+.taburi-iframe a {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    min-height: 4rem;
+    font-size: 0.9rem;
+    padding: 0.4rem;
+    overflow-wrap: anywhere;
+}
+
+.container-iframe {
+    width: 100%;
+}

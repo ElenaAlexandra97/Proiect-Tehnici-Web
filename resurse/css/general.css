@@ -433,3 +433,53 @@ header h1 i {
     min-width: 0;
     overflow-x: auto;
 }
+
+/* ---------------- stilizare-taburi ---------------- */
+
+.container-iframe {
+    display: flex;
+    flex-direction: column-reverse;
+    width: 100%;
+    max-width: 560px;
+}
+
+.taburi-iframe {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.3rem;
+}
+
+.taburi-iframe a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 28%;
+    min-width: 0;
+    height: 4.5rem;
+    padding: 0.5rem;
+
+    background-color: var(--culoare-background-secundar);
+    color: var(--culoare-text);
+
+    border: 2px solid var(--culoare-principala);
+    border-radius: 0 0 0.7rem 0.7rem;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background-color 0.5s linear,
+                box-shadow 0.5s linear;
+}
+
+.taburi-iframe a:hover {
+    background-color: var(--culoare-principala);
+    box-shadow: inset 0 0 0.5rem var(--culoare-highlight);
+}
+
+.container-iframe iframe {
+    border: 2px solid var(--culoare-principala);
+    width: 100%;
+}
