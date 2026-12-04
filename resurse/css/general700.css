@@ -1,0 +1,41 @@
+/* layout-responsive - ecran mic */
+
+html {
+    font-size: 12px;
+}
+
+body {
+    --body-padding: 0;
+    --padding-intern: 2%;
+
+    margin: 0;
+}
+
+#grid-pagina {
+    display: block;
+}
+
+#grid-pagina > * {
+    margin-bottom: 1rem;
+}
+
+/* Dezactivarea animatiilor pe ecran mic */
+
+body *,
+body *::before,
+body *::after {
+    animation: none;
+    transition: none;
+}
+
+#despre {
+    padding: 1rem;
+}
+
+#continut-divers {
+    gap: 1rem;
+}
+
+#continut-divers > section {
+    padding: 0.8rem;
+}

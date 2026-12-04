@@ -1,0 +1,28 @@
+/* layout-responsive - ecran mediu */
+
+html {
+    font-size: 14px;
+}
+
+body {
+    --body-padding: 1.5rem;
+    --padding-intern: 3%;
+}
+
+#grid-pagina {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+        "despre despre"
+        "orar orar"
+        "calendar anunturi"
+        "online statistici"
+        "diverse diverse"
+        "server server";
+
+    padding: var(--padding-intern);
+
+    grid-gap: 1rem;
+}

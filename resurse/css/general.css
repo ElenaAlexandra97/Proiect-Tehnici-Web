@@ -1,0 +1,297 @@
+html {
+    font-size: 16px;
+    transition: font-size 0.4s linear;
+}
+
+body {
+    --culoare-principala: #2563EB;
+    --culoare-highlight: #4267B8;
+    --culoare-border: #4A5D85;
+    --culoare-background-secundar: #3E4452;
+    --culoare-background: #2B2D33;
+    --culoare-text: #FFFFFF;
+
+    --body-padding: 5rem;
+    --padding-intern: 4%;
+
+    margin: 0;
+    padding-left: var(--body-padding);
+    padding-right: var(--body-padding);
+
+    background-color: var(--culoare-background);
+    color: var(--culoare-text);
+}
+
+header {
+    background-color: var(--culoare-background-secundar);
+    color: var(--culoare-text);
+}
+
+nav {
+    background-color: var(--culoare-principala);
+}
+
+nav a {
+    color: var(--culoare-text);
+}
+
+nav a:hover {
+    background-color: var(--culoare-highlight);
+}
+
+main section {
+    background-color: var(--culoare-background-secundar);
+}
+
+h2, h3 {
+    color: var(--culoare-text);
+}
+
+table {
+    border: 1px solid var(--culoare-border);
+    border-collapse: collapse;
+}
+
+th {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-text);
+}
+
+td, th {
+    border: 1px solid var(--culoare-border);
+}
+
+footer {
+    background-color: var(--culoare-background-secundar);
+    color: var(--culoare-text);
+}
+
+a {
+    color: var(--culoare-text);
+}
+
+a:hover {
+    background-color: var(--culoare-highlight);
+}
+
+/* ---------------- layout-responsive ---------------- */
+
+/* Gridul paginii pentru ecran mare */
+
+#grid-pagina {
+    display: grid;
+
+    grid-template-areas:
+        "despre despre despre despre despre despre despre despre"
+        "orar orar orar orar diverse diverse diverse diverse"
+        "online online statistici statistici diverse diverse diverse diverse"
+        "anunturi anunturi anunturi calendar calendar calendar server server";
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    padding: var(--padding-intern);
+
+    grid-gap: 2rem;
+}
+
+#despre {
+    grid-area: despre;
+}
+
+#orar {
+    grid-area: orar;
+}
+
+#calendar {
+    grid-area: calendar;
+}
+
+#anunturi {
+    grid-area: anunturi;
+}
+
+#utilizatori-online {
+    grid-area: online;
+}
+
+#statistici {
+    grid-area: statistici;
+}
+
+#site-server {
+    grid-area: server;
+}
+
+#continut-divers {
+    grid-area: diverse;
+}
+
+#grid-pagina > * {
+    border: 1px solid var(--culoare-border);
+    background-color: var(--culoare-background-secundar);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    min-width: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#grid-pagina {
+    overflow-wrap: anywhere;
+}
+
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    text-align: center;
+}
+
+iframe {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+object {
+    max-width: 100%;
+    width: 100%;
+}
+
+#tab-orar {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#tab-orar td,
+#tab-orar th {
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+/* Dimensiuni relative pentru text */
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+}
+
+p, li, td, th, a, dt, dd, summary {
+    font-size: 1rem;
+}
+
+figcaption, caption {
+    font-size: 0.9rem;
+}
+
+small {
+    font-size: 0.8rem;
+}
+
+/* ---------------- Zona 1 - F-pattern ---------------- */
+
+#despre {
+    text-align: left;
+    padding: 2rem;
+    line-height: 1.6;
+}
+
+#despre h2 {
+    font-size: 2rem;
+    border-bottom: 0.2rem solid var(--culoare-principala);
+    padding-bottom: 0.5rem;
+}
+
+#despre p {
+    margin-bottom: 1rem;
+}
+
+#despre figure {
+    margin-top: 1.5rem;
+}
+
+#despre figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+#despre figcaption {
+    text-align: left;
+    margin-top: 0.5rem;
+}
+
+#despre p a {
+    display: inline-block;
+    background-color: var(--culoare-principala);
+    color: var(--culoare-text);
+    padding: 0.7rem 1rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    transition: background-color 0.3s linear;
+}
+
+#despre p a:hover {
+    background-color: var(--culoare-highlight);
+}
+
+/* ---------------- Zona 8 - Continut divers ---------------- */
+
+#continut-divers {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#continut-divers > section {
+    background-color: var(--culoare-background);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+    box-shadow: 0 0 0.5rem var(--culoare-border);
+    min-width: 0;
+}
+
+#continut-divers h2 {
+    border-left: 0.3rem solid var(--culoare-principala);
+    padding-left: 0.8rem;
+    margin-top: 0;
+}
+
+#continut-divers h3 {
+    color: var(--culoare-text);
+    border-bottom: 1px solid var(--culoare-border);
+    padding-bottom: 0.5rem;
+}
+
+#continut-divers p {
+    line-height: 1.6;
+}
+
+#continut-divers > section {
+    transition: box-shadow 0.3s linear,
+                border-color 0.3s linear;
+}
+
+#continut-divers > section:hover {
+    border-color: var(--culoare-principala);
+    box-shadow: 0 0 0.8rem var(--culoare-highlight);
+}
