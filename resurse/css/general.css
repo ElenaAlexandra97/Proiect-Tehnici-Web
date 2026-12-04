@@ -128,8 +128,6 @@ a:hover {
     grid-template-columns: repeat(8, minmax(0, 1fr));
 
     padding: var(--padding-intern);
-
-    grid: 2rem;
 }
 
 #despre {
@@ -138,6 +136,10 @@ a:hover {
 
 #orar {
     grid-area: orar;
+}
+
+#tab-orar caption {
+    caption-side: bottom;
 }
 
 #calendar {

@@ -7,6 +7,9 @@ $latime-submeniu: 16rem;
 $dimensiune-icon: 1.2rem;
 $spatiere-meniu: 0.5rem;
 $durata-tranzitie: 0.5s;
+$numar-bare: 3;
+$delay-bare: 300ms;
+$durata-animatie-bare: 900ms;
 
 $ecran-mediu: 1000px;
 $ecran-mic: 700px;
@@ -367,6 +370,101 @@ nav {
                     display: block;
                     transform: none;
                     animation: aparitie-meniu $durata-tranzitie linear;
+                }
+            }
+        }
+    }
+}
+
+/* Bonus - Icon hamburger personalizat */
+
+$latime-bara: 2rem;
+$inaltime-bara: 0.25rem;
+$distanta-bare: 0.65rem;
+
+#container-bare {
+    position: relative;
+    display: block;
+
+    width: $latime-bara;
+    height: 1.6rem;
+
+    .bara {
+        position: absolute;
+        left: 0;
+
+        width: $latime-bara;
+        height: $inaltime-bara;
+
+        background-color: var(--culoare-text-meniu);
+        border-radius: 0.1rem;
+
+        &:nth-child(1) {
+            top: 0;
+        }
+
+        &:nth-child(2) {
+            top: $distanta-bare;
+        }
+
+        &:nth-child(3) {
+            top: $distanta-bare * 2;
+        }
+    }
+}
+
+/* Bonus - Animatia barelor hamburger */
+
+@keyframes aparitie-bare {
+    0% {
+        background-color: var(--culoare-highlight);
+        transform: translateX(-1rem) rotate(-45deg) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        background-color: var(--culoare-rand-impar);
+        transform: translateX(0.5rem) rotate(15deg) scale(1.2);
+        opacity: 0.6;
+    }
+
+    100% {
+        background-color: var(--culoare-text-meniu);
+        transform: translateX(0) rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Bonus - Animatii succesive generate cu SASS */
+
+@media screen and (max-width: $ecran-mic) {
+    #hamburger {
+        #container-bare {
+            .bara {
+                animation: aparitie-bare
+                    $durata-animatie-bare ease-in-out both;
+
+                @for $i from 1 through $numar-bare {
+                    &:nth-child(#{$i}) {
+                        animation-delay: ($i - 1) * $delay-bare;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Corectarea pozitiei submeniurilor din dreapta */
+
+@media screen and (min-width: ($ecran-mic + 1px)) {
+    nav {
+        ul.meniu {
+            > li {
+                &:nth-last-child(-n+2) {
+                    > ul {
+                        left: auto;
+                        right: 0;
+                    }
                 }
             }
         }
