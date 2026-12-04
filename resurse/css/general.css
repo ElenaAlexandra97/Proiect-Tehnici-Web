@@ -4,6 +4,7 @@ html {
 }
 
 body {
+    font-family: 'Roboto', sans-serif;
     --culoare-principala: #2563EB;
     --culoare-highlight: #4267B8;
     --culoare-border: #4A5D85;
@@ -322,4 +323,21 @@ small {
 header,
 footer {
     padding: var(--padding-zone);
+}
+
+/* Icon static Font Awesome */
+
+header h1 i {
+    color: var(--culoare-text);
+    margin-right: 0.5rem;
+    font-size: 1em;
+}
+
+/* Icon animat Font Awesome */
+
+#servicii h2 i {
+    color: var(--culoare-text);
+    font-size: 1em;
+    margin-right: 0.5rem;
+    display: inline-block;
 }
