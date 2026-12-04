@@ -1,0 +1,266 @@
+@page {
+    size: A4;
+    margin-top: 2cm;
+    margin-bottom: 3cm;
+
+    @bottom-right {
+        content: "Velican\A Elena";
+        white-space: pre;
+
+        width: 4cm;
+        height: 1cm;
+
+        border: 3px solid rgba(0, 0, 0, 0.4);
+        border-radius: 0.3rem;
+
+        color: rgba(0, 0, 0, 0.4);
+        font-size: 11pt;
+        font-weight: bold;
+        text-align: center;
+        vertical-align: middle;
+    }
+}
+
+@page :left {
+    margin-left: 3cm;
+    margin-right: 1cm;
+}
+
+@page :right {
+    margin-left: 1cm;
+    margin-right: 3cm;
+}
+/* ---------------- css-printare ---------------- */
+
+body {
+    background-color: white;
+    color: black;
+}
+
+/* Banner pentru printare */
+
+#banner {
+    position: absolute;
+    top: 22.5cm;
+    left: 15%;
+
+    width: 70%;
+    border: 4px inset black;
+
+    padding: 0.5rem;
+    margin: 0;
+
+    text-align: center;
+    color: black;
+    background-color: white;
+}
+
+/* Banner pentru printare */
+
+#banner {
+    position: absolute;
+    top: 21cm;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70%;
+    box-sizing: border-box;
+
+    border: 4px inset black;
+    padding: 0.5rem;
+    margin: 0;
+
+    text-align: center;
+    font-size: 1rem;
+    color: black;
+}
+
+/* Ascunderea elementelor multimedia */
+
+img,
+picture,
+video,
+audio,
+iframe,
+object,
+embed,
+canvas,
+figure,
+figcaption,
+.container-iframe,
+#link-top {
+    display: none !important;
+}
+
+/* Eliminarea layoutului grid la printare */
+
+#grid-pagina {
+    display: block !important;
+    padding: 0;
+}
+
+#grid-pagina > * {
+    margin-bottom: 1rem;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+}
+
+/* Eliminarea stilurilor decorative la printare */
+
+body * {
+    background-color: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Afisarea linkurilor ca text normal */
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+    color: black !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+/* Stilizarea titlului pentru printare */
+
+header {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+header h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+header h1 i {
+    display: none;
+}
+
+/* Stilizarea meniului pentru printare */
+
+nav ul.meniu {
+    display: block !important;
+    list-style-type: disc;
+    padding-left: 2rem;
+}
+
+nav ul.meniu > li {
+    display: list-item;
+    width: auto;
+    margin-bottom: 0.5rem;
+}
+
+nav ul.meniu > li > a {
+    display: inline;
+    padding: 0;
+    font-size: 1rem;
+}
+
+nav ul.meniu > li > a .text-meniu {
+    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+    white-space: normal;
+}
+
+/* Ascunderea submeniurilor si iconurilor */
+
+nav ul.meniu > li > ul,
+nav i,
+nav #hamburger,
+nav #ch-menu,
+nav a::before,
+nav a::after {
+    display: none !important;
+}
+
+/* Corectarea stilurilor pentru printare */
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+header {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+header h1 {
+    text-align: center !important;
+    font-size: 2rem !important;
+}
+
+header h1 i,
+nav i {
+    display: none !important;
+}
+
+nav ul.meniu {
+    display: block !important;
+    list-style-type: disc !important;
+    padding-left: 2rem !important;
+}
+
+nav ul.meniu > li {
+    display: list-item !important;
+    width: auto !important;
+}
+
+nav ul.meniu > li > a {
+    display: inline !important;
+    padding: 0 !important;
+}
+
+nav ul.meniu > li > ul {
+    display: none !important;
+}
+
+/* Intreruperi de pagina */
+
+header {
+    break-after: page;
+    page-break-after: always;
+}
+
+footer {
+    break-before: page;
+    page-break-before: always;
+}
+
+#watermark {
+    display: none !important;
+}
+
+/* Prevenirea suprapunerii watermarkului */
+
+#grid-pagina > *,
+#continut-divers > section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+#tab-orar tr {
+    break-inside: avoid;
+}
+
+#continut-divers {
+    display: block !important;
+}
+
+#watermark {
+    background-color: white !important;
+}

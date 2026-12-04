@@ -618,3 +618,9 @@ header h1 i {
     font-weight: bold;
     font-size: 1.3em;
 }
+
+/* Ascunderea watermarkului pe ecran */
+
+#watermark {
+    display: none;
+}
