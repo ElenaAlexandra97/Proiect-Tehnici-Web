@@ -1,0 +1,374 @@
+/* ---------------- variante-meniu ---------------- */
+
+/* Variabile SASS */
+
+$inaltime-meniu: 3.5rem;
+$latime-submeniu: 16rem;
+$dimensiune-icon: 1.2rem;
+$spatiere-meniu: 0.5rem;
+$durata-tranzitie: 0.5s;
+
+$ecran-mediu: 1000px;
+$ecran-mic: 700px;
+
+/* Stil comun pentru optiunile meniului */
+
+%stil-link-meniu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--culoare-text-meniu);
+    text-decoration: none;
+    text-align: center;
+
+    padding: $spatiere-meniu;
+    cursor: pointer;
+}
+
+/* Meniu pentru ecran mare */
+
+nav {
+    position: relative;
+    background-color: var(--culoare-fundal-meniu);
+    z-index: 100;
+
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            margin: 0;
+            position: relative;
+        }
+    }
+
+    ul.meniu {
+        display: flex;
+        width: 100%;
+
+        > li {
+            flex: 1;
+            min-width: 0;
+
+            > a {
+                @extend %stil-link-meniu;
+
+                min-height: $inaltime-meniu;
+                gap: $spatiere-meniu;
+                font-size: 1rem;
+
+                i {
+                    font-size: $dimensiune-icon;
+                }
+            }
+
+            
+        }
+    }
+}
+
+/* Animatia optiunilor principale */
+
+nav {
+    ul.meniu {
+        > li {
+            > a {
+                position: relative;
+                isolation: isolate;
+                overflow: hidden;
+
+                &:hover {
+                    background-color: transparent;
+                }
+
+                &::before {
+                    content: "";
+                    position: absolute;
+
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+
+                    background-color: var(--culoare-animatie-meniu);
+                    opacity: 0.25;
+
+                    transform: scale(0);
+                    transform-origin: center;
+
+                    transition: transform $durata-tranzitie linear;
+
+                    z-index: -1;
+                }
+
+                &:hover::before {
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+}
+
+/* Deschiderea animata a submeniurilor */
+
+nav {
+    ul.meniu {
+        > li {
+            > ul {
+                display: block;
+                position: absolute;
+
+                top: 100%;
+                left: 0;
+                width: $latime-submeniu;
+
+                background-color: var(--culoare-fundal-submeniu);
+                box-shadow: 0 0.3rem 0.6rem var(--culoare-umbra-meniu);
+
+                visibility: hidden;
+                transform: scale(0);
+                transform-origin: top left;
+
+                transition:
+                    transform $durata-tranzitie,
+                    visibility $durata-tranzitie;
+
+                z-index: 101;
+
+                > li {
+                    > a {
+                        @extend %stil-link-meniu;
+
+                        min-height: $inaltime-meniu;
+                        font-size: 0.9rem;
+                    }
+                }
+            }
+
+            &:hover > ul,
+            &:focus-within > ul {
+                visibility: visible;
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+/* Stilizarea optiunilor din submeniuri */
+
+nav {
+    ul.meniu {
+        > li {
+            > ul {
+                > li {
+                    > a {
+                        transition:
+                            background-color $durata-tranzitie,
+                            color $durata-tranzitie,
+                            text-shadow $durata-tranzitie;
+
+                        &:hover,
+                        &:focus-visible {
+                            background-color: var(--culoare-hover-submeniu);
+                            color: var(--culoare-text-hover-submeniu);
+
+                            text-shadow:
+                                0.05rem 0 var(--culoare-umbra-meniu),
+                                -0.05rem 0 var(--culoare-umbra-meniu),
+                                0 0.05rem var(--culoare-umbra-meniu),
+                                0 -0.05rem var(--culoare-umbra-meniu);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Meniu pentru ecran mediu */
+
+@media screen and (max-width: $ecran-mediu) {
+    nav {
+        ul.meniu {
+            > li {
+                > a {
+                    font-size: 0.9rem;
+
+                    .text-meniu {
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        overflow: hidden;
+                        clip-path: inset(50%);
+                        white-space: nowrap;
+                    }
+
+                    i {
+                        font-size: $dimensiune-icon;
+                    }
+                }
+
+                > ul {
+                    > li {
+                        > a {
+                            font-size: 0.8rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Meniu hamburger */
+
+nav {
+    #hamburger,
+    #ch-menu {
+        display: none;
+    }
+}
+
+/* Meniu pentru ecran mic */
+
+@media screen and (max-width: $ecran-mic) {
+    nav {
+        #ch-menu {
+            display: block;
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        #hamburger {
+            display: flex;
+            align-items: center;
+            gap: $spatiere-meniu;
+
+            padding: $spatiere-meniu;
+            min-height: $inaltime-meniu;
+
+            color: var(--culoare-text-meniu);
+            cursor: pointer;
+
+            i {
+                font-size: $dimensiune-icon;
+            }
+        }
+
+        #ch-menu:focus-visible + #hamburger {
+            outline: 0.15rem solid var(--culoare-text-meniu);
+            outline-offset: -0.15rem;
+        }
+
+        ul.meniu {
+            display: none;
+            flex-direction: column;
+
+            > li {
+                width: 100%;
+
+                > a {
+                    justify-content: flex-start;
+
+                    .text-meniu {
+                        position: static;
+                        width: auto;
+                        height: auto;
+                        overflow: visible;
+                        clip-path: none;
+                        white-space: normal;
+                    }
+                }
+
+                &:first-child > a {
+                    .text-meniu {
+                        position: absolute;
+                        width: 1px;
+                        height: 1px;
+                        overflow: hidden;
+                        clip-path: inset(50%);
+                    }
+                }
+            }
+        }
+
+        #ch-menu:checked ~ ul.meniu {
+            display: flex;
+        }
+    }
+}
+
+/* Animatia meniului hamburger */
+
+@keyframes aparitie-meniu {
+    0% {
+        clip-path: polygon(
+            0 0,
+            0 0,
+            0 50%,
+            0 100%,
+            0 100%
+        );
+    }
+
+    50% {
+        clip-path: polygon(
+            0 0,
+            50% 0,
+            100% 50%,
+            50% 100%,
+            0 100%
+        );
+    }
+
+    100% {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 50%,
+            100% 100%,
+            0 100%
+        );
+    }
+}
+
+@media screen and (max-width: $ecran-mic) {
+    nav {
+        #ch-menu:checked ~ ul.meniu {
+            animation: aparitie-meniu $durata-tranzitie linear;
+        }
+
+        ul.meniu {
+            > li {
+                > ul {
+                    position: relative;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    display: none;
+                    transform: none;
+                    visibility: visible;
+                    box-shadow: none;
+
+                    > li {
+                        > a {
+                            justify-content: flex-start;
+                            padding-left: 2rem;
+                        }
+                    }
+                }
+
+                &:hover > ul,
+                &:focus-within > ul {
+                    display: block;
+                    transform: none;
+                    animation: aparitie-meniu $durata-tranzitie linear;
+                }
+            }
+        }
+    }
+}

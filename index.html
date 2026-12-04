@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="resurse/css/general1000.css" media="screen and (max-width: 1000px)">
     <link rel="stylesheet" href="resurse/css/general700.css" media="screen and (max-width: 700px)">
     <link rel="stylesheet" href="resurse/css/nav.css">
+    <link rel="stylesheet" href="resurse/css/print.css" media="print">
 </head>
 
 <body>
@@ -41,9 +42,17 @@
         </hgroup>
 
         <nav>
-            <ul>
+        <input type="checkbox" id="ch-menu">
+
+        <label id="hamburger" for="ch-menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            <span class="text-hamburger">Meniu</span>
+        </label>
+
+    <ul class="meniu">
                 <li>
-                    <a href="index.html">Acasa</a>
+            <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="text-meniu">Acasa</span>
+</a>
                     <ul>
                         <li><a href="index.html#despre">Despre CyberSpace Academy</a></li>
                         <li><a href="index.html#servicii">Servicii de securitate IT</a></li>
@@ -58,7 +67,7 @@
                 </li>
 
                 <li>
-                    <a href="despre.html">Despre Companie</a>
+                <a href="despre.html"><i class="fa-solid fa-building" aria-hidden="true"></i><span class="text-meniu">Despre Companie</span></a>
                     <ul>
                         <li><a href="despre.html#prezentare">Prezentare</a></li>
                         <li><a href="despre.html#misiune">Misiune, viziune si valori</a></li>
@@ -67,7 +76,7 @@
                 </li>
 
                 <li>
-                    <a href="servicii.html">Servicii si Solutii IT</a>
+                <a href="servicii.html"><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span class="text-meniu">Servicii si Solutii IT</span></a>
                     <ul>
                         <li><a href="servicii.html#audit">Audit de Securitate</a></li>
                         <li><a href="servicii.html#consultanta">Consultanta</a></li>
@@ -76,7 +85,7 @@
                 </li>
 
                 <li>
-                    <a href="atacuri.html">Atacuri Cibernetice</a>
+                <a href="atacuri.html"><i class="fa-solid fa-bug" aria-hidden="true"></i><span class="text-meniu">Atacuri Cibernetice</span></a>
                     <ul>
                         <li><a href="atacuri.html#malware">Malware</a></li>
                         <li><a href="atacuri.html#ddos">DDoS</a></li>
@@ -87,7 +96,7 @@
                 </li>
 
                 <li>
-                    <a href="traininguri.html">Traininguri si Cursuri</a>
+                <a href="traininguri.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span class="text-meniu">Traininguri si Cursuri</span></a>
                     <ul>
                         <li><a href="traininguri.html#cybersecurity">Cursuri de CyberSecurity</a></li>
                         <li><a href="traininguri.html#prevenire">Cursuri de prevenire a atacurilor informatice</a></li>
@@ -95,7 +104,24 @@
                 </li>
 
                 <li>
-                    <a href="contact.html">Contact</a>
+        <a href="atacuri.html">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <span class="text-meniu">Resurse</span>
+        </a>
+
+        <ul>
+            <li>
+                <a href="atacuri.html">Atacuri cibernetice</a>
+            </li>
+
+            <li>
+                <a href="traininguri.html">Traininguri si cursuri</a>
+            </li>
+    </ul>
+</li>
+
+                <li>
+                   <a href="contact.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="text-meniu">Contact</span></a>
                     <ul>
                         <li><a href="contact.html#date-contact">Date de contact</a></li>
                         <li><a href="contact.html#solicitare-oferta">Solicitare oferta</a></li>

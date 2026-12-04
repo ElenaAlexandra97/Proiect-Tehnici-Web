@@ -39,6 +39,19 @@ body {
     --culoare-operatori-math: var(--culoare-text);
     --culoare-numere-math: var(--culoare-text);
     --culoare-rezultat-math: var(--culoare-rand-impar);
+
+    /* Variabile cromatice pentru meniu */
+
+    --culoare-fundal-meniu: var(--culoare-principala);
+    --culoare-text-meniu: var(--culoare-text);
+    --culoare-hover-meniu: var(--culoare-highlight);
+
+    --culoare-fundal-submeniu: var(--culoare-background-secundar);
+    --culoare-hover-submeniu: var(--culoare-text);
+    --culoare-text-hover-submeniu: var(--culoare-background);
+
+    --culoare-umbra-meniu: var(--culoare-border);
+    --culoare-animatie-meniu: var(--culoare-text);
 }
 
 header {

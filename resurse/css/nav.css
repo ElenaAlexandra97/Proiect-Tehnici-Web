@@ -1,0 +1,223 @@
+/* ---------------- variante-meniu ---------------- */
+/* Variabile SASS */
+/* Stil comun pentru optiunile meniului */
+nav ul.meniu > li > ul > li > a, nav ul.meniu > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--culoare-text-meniu);
+  text-decoration: none;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+/* Meniu pentru ecran mare */
+nav {
+  position: relative;
+  background-color: var(--culoare-fundal-meniu);
+  z-index: 100;
+}
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+nav ul li {
+  margin: 0;
+  position: relative;
+}
+nav ul.meniu {
+  display: flex;
+  width: 100%;
+}
+nav ul.meniu > li {
+  flex: 1;
+  min-width: 0;
+}
+nav ul.meniu > li > a {
+  min-height: 3.5rem;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+nav ul.meniu > li > a i {
+  font-size: 1.2rem;
+}
+
+/* Animatia optiunilor principale */
+nav ul.meniu > li > a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+nav ul.meniu > li > a:hover {
+  background-color: transparent;
+}
+nav ul.meniu > li > a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--culoare-animatie-meniu);
+  opacity: 0.25;
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 0.5s linear;
+  z-index: -1;
+}
+nav ul.meniu > li > a:hover::before {
+  transform: scale(1);
+}
+
+/* Deschiderea animata a submeniurilor */
+nav ul.meniu > li > ul {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 16rem;
+  background-color: var(--culoare-fundal-submeniu);
+  box-shadow: 0 0.3rem 0.6rem var(--culoare-umbra-meniu);
+  visibility: hidden;
+  transform: scale(0);
+  transform-origin: top left;
+  transition: transform 0.5s, visibility 0.5s;
+  z-index: 101;
+}
+nav ul.meniu > li > ul > li > a {
+  min-height: 3.5rem;
+  font-size: 0.9rem;
+}
+nav ul.meniu > li:hover > ul, nav ul.meniu > li:focus-within > ul {
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* Stilizarea optiunilor din submeniuri */
+nav ul.meniu > li > ul > li > a {
+  transition: background-color 0.5s, color 0.5s, text-shadow 0.5s;
+}
+nav ul.meniu > li > ul > li > a:hover, nav ul.meniu > li > ul > li > a:focus-visible {
+  background-color: var(--culoare-hover-submeniu);
+  color: var(--culoare-text-hover-submeniu);
+  text-shadow: 0.05rem 0 var(--culoare-umbra-meniu), -0.05rem 0 var(--culoare-umbra-meniu), 0 0.05rem var(--culoare-umbra-meniu), 0 -0.05rem var(--culoare-umbra-meniu);
+}
+
+/* Meniu pentru ecran mediu */
+@media screen and (max-width: 1000px) {
+  nav ul.meniu > li > a {
+    font-size: 0.9rem;
+  }
+  nav ul.meniu > li > a .text-meniu {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  nav ul.meniu > li > a i {
+    font-size: 1.2rem;
+  }
+  nav ul.meniu > li > ul > li > a {
+    font-size: 0.8rem;
+  }
+}
+/* Meniu hamburger */
+nav #hamburger,
+nav #ch-menu {
+  display: none;
+}
+
+/* Meniu pentru ecran mic */
+@media screen and (max-width: 700px) {
+  nav #ch-menu {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  nav #hamburger {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    min-height: 3.5rem;
+    color: var(--culoare-text-meniu);
+    cursor: pointer;
+  }
+  nav #hamburger i {
+    font-size: 1.2rem;
+  }
+  nav #ch-menu:focus-visible + #hamburger {
+    outline: 0.15rem solid var(--culoare-text-meniu);
+    outline-offset: -0.15rem;
+  }
+  nav ul.meniu {
+    display: none;
+    flex-direction: column;
+  }
+  nav ul.meniu > li {
+    width: 100%;
+  }
+  nav ul.meniu > li > a {
+    justify-content: flex-start;
+  }
+  nav ul.meniu > li > a .text-meniu {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  nav ul.meniu > li:first-child > a .text-meniu {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  nav #ch-menu:checked ~ ul.meniu {
+    display: flex;
+  }
+}
+/* Animatia meniului hamburger */
+@keyframes aparitie-meniu {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%);
+  }
+}
+@media screen and (max-width: 700px) {
+  nav #ch-menu:checked ~ ul.meniu {
+    animation: aparitie-meniu 0.5s linear;
+  }
+  nav ul.meniu > li > ul {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: none;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+  }
+  nav ul.meniu > li > ul > li > a {
+    justify-content: flex-start;
+    padding-left: 2rem;
+  }
+  nav ul.meniu > li:hover > ul, nav ul.meniu > li:focus-within > ul {
+    display: block;
+    transform: none;
+    animation: aparitie-meniu 0.5s linear;
+  }
+}/*# sourceMappingURL=nav.css.map */
