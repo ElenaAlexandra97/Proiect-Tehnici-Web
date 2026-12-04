@@ -5,18 +5,29 @@ html {
 }
 
 body {
-    --body-padding: 0;
+    --body-padding: 0.5rem;
     --padding-intern: 2%;
+    --padding-zone: 0.8rem;
 
     margin: 0;
 }
 
 #grid-pagina {
-    display: block;
-}
+    display: grid;
 
-#grid-pagina > * {
-    margin-bottom: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "despre"
+        "orar"
+        "calendar"
+        "anunturi"
+        "online"
+        "statistici"
+        "server"
+        "diverse";
+
+    gap: 0.5rem;
 }
 
 /* Dezactivarea animatiilor pe ecran mic */
@@ -27,15 +38,6 @@ body *::after {
     animation: none;
     transition: none;
 }
-
-#despre {
-    padding: 1rem;
-}
-
 #continut-divers {
     gap: 1rem;
-}
-
-#continut-divers > section {
-    padding: 0.8rem;
 }

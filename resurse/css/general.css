@@ -13,6 +13,7 @@ body {
 
     --body-padding: 5rem;
     --padding-intern: 4%;
+    --padding-zone: 1.5rem;
 
     margin: 0;
     padding-left: var(--body-padding);
@@ -25,6 +26,9 @@ body {
 header {
     background-color: var(--culoare-background-secundar);
     color: var(--culoare-text);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0.5rem var(--culoare-border);
 }
 
 nav {
@@ -64,6 +68,9 @@ td, th {
 footer {
     background-color: var(--culoare-background-secundar);
     color: var(--culoare-text);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0.5rem var(--culoare-border);
 }
 
 a {
@@ -91,7 +98,7 @@ a:hover {
 
     padding: var(--padding-intern);
 
-    grid-gap: 2rem;
+    grid: 2rem;
 }
 
 #despre {
@@ -129,9 +136,10 @@ a:hover {
 #grid-pagina > * {
     border: 1px solid var(--culoare-border);
     background-color: var(--culoare-background-secundar);
-    padding: 1rem;
+    padding: var(--padding-zone);
     border-radius: 0.5rem;
     min-width: 0;
+    box-shadow: 0 0 0.5rem var(--culoare-border);
 }
 
 * {
@@ -140,6 +148,7 @@ a:hover {
 
 #grid-pagina {
     overflow-wrap: anywhere;
+    gap: 2rem;
 }
 
 figure {
@@ -148,7 +157,9 @@ figure {
 }
 
 figure img {
-    max-width: 100%;
+    width: 100%;
+    max-width: 800px;
+    min-width: min(150px, 100%);
     height: auto;
 }
 
@@ -157,15 +168,17 @@ figcaption {
 }
 
 iframe {
-    max-width: 100%;
     width: 100%;
+    max-width: 560px;
+    min-width: min(200px, 100%);
     height: auto;
     aspect-ratio: 16 / 9;
 }
 
 object {
-    max-width: 100%;
     width: 100%;
+    max-width: 800px;
+    min-width: min(200px, 100%);
 }
 
 #tab-orar {
@@ -209,8 +222,8 @@ small {
 
 #despre {
     text-align: left;
-    padding: 2rem;
     line-height: 1.6;
+    padding: var(--padding-zone);
 }
 
 #despre h2 {
@@ -265,7 +278,7 @@ small {
     background-color: var(--culoare-background);
     border: 1px solid var(--culoare-border);
     border-radius: 0.8rem;
-    padding: 1.5rem;
+    padding: var(--padding-zone);
     box-shadow: 0 0 0.5rem var(--culoare-border);
     min-width: 0;
 }
@@ -294,4 +307,19 @@ small {
 #continut-divers > section:hover {
     border-color: var(--culoare-principala);
     box-shadow: 0 0 0.8rem var(--culoare-highlight);
+}
+
+#despre {
+    background-color: var(--culoare-background-secundar);
+}
+
+#orar,
+#calendar,
+#anunturi {
+    background-color: var(--culoare-background);
+}
+
+header,
+footer {
+    padding: var(--padding-zone);
 }
