@@ -1,0 +1,48 @@
+{
+    "cale_baza": "/resurse/image/erori/",
+    "eroare_default": {
+        "titlu": "Eroare",
+        "text": "A aparut o eroare neasteptata.",
+        "imagine": "default.jpg"
+    },
+    "info_erori": [
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "404 - Pagina nu a fost gasita",
+            "text": "Pagina solicitata nu exista sau a fost mutata.",
+            "imagine": "404.jpg"
+        },
+
+
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "400 - Cerere invalida",
+            "text": "Accesarea directa a fisierelor EJS nu este permisa.",
+            "imagine": "400.jpg"
+        },
+
+        {
+            "identificator": 405,
+            "status": true,
+            "titlu": "405 - Metoda nepermisa",
+            "text": "Metoda HTTP utilizata nu este permisa pentru aceasta resursa.",
+            "imagine": "405.jpg"
+        },
+        {
+            "identificator": 414,
+            "status": true,
+            "titlu": "414 - Adresa URL prea lunga",
+            "text": "Adresa solicitata depaseste lungimea maxima permisa de aplicatie.",
+            "imagine": "414.jpg"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "403 - Acces interzis",
+            "text": "Nu aveti permisiunea de a accesa aceasta resursa.",
+            "imagine": "403.jpg"
+        }
+    ]
+}

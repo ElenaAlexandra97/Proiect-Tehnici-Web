@@ -1,0 +1,8 @@
+# Dependinte Node.js
+/node_modules/
+
+# Foldere generate automat de aplicatie
+/temp/
+/logs/
+/backup/
+/fisiere_uploadate/

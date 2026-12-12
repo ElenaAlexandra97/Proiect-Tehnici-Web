@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head.ejs") %>
+        <title><%= titlu %> - CyberSpace Academy</title>
+    </head>
+
+    <body>
+
+        <%- include("../fragmente/header.ejs") %>
+
+        <main>
+            <section id="pagina-eroare">
+
+                <h2><%= titlu %></h2>
+
+                <p><%= text %></p>
+
+                <figure>
+                    <img src="<%= imagine %>" alt="<%= titlu %>">
+                </figure>
+
+                <p>
+                    <a href="/">Inapoi la pagina principala</a>
+                </p>
+
+            </section>
+        </main>
+
+        <%- include("../fragmente/footer.ejs") %>
+
+    </body>
+</html>

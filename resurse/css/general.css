@@ -45,6 +45,7 @@ body {
     --culoare-fundal-meniu: var(--culoare-principala);
     --culoare-text-meniu: var(--culoare-text);
     --culoare-hover-meniu: var(--culoare-highlight);
+    --culoare-link-vizitat: var(--culoare-rand-impar);
 
     --culoare-fundal-submeniu: var(--culoare-background-secundar);
     --culoare-hover-submeniu: var(--culoare-text);
@@ -625,4 +626,63 @@ header h1 i {
 
 #watermark {
     display: none;
+}
+
+/* Videoclip cu subtitrari WebVTT */
+#video-cybersecurity {
+    display: block;
+    width: 100%;
+    min-width: min(250px, 100%);
+    max-width: 700px;
+    height: auto;
+    margin: 1rem auto;
+}
+
+#video-cybersecurity::cue {
+    background-color: var(--culoare-rand-impar);
+    color: var(--culoare-background);
+}
+
+/* Stilizare linkuri vizitate */
+main a:visited,
+footer a:visited {
+    color: var(--culoare-link-vizitat);
+}
+
+/* Simbol pentru linkurile externe */
+a[href^="http"]::before {
+    content: "\2BB3";
+    font-size: 1.5em;
+    margin-right: 0.3em;
+    color: var(--culoare-text);
+    transition: color 0.5s;
+}
+
+a[href^="http"]:hover::before {
+    color: var(--culoare-principala);
+}
+
+/* Animatie gradient radial pentru linkurile din main */
+main a {
+    background-image: radial-gradient(
+        ellipse,
+        var(--culoare-highlight) 0%,
+        var(--culoare-highlight) 40%,
+        transparent 80%,
+        transparent 100%
+    );
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0% 0%;
+    transition: background-size 0.5s ease;
+}
+
+main a:hover {
+    background-size: 100% 100%;
+}
+
+/* Bordura la apasarea unui link */
+main a:active {
+    border: 1px solid var(--culoare-principala);
 }
