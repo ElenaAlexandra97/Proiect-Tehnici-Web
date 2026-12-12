@@ -1,0 +1,81 @@
+{
+    "cale_galerie": "/resurse/image/galerie/procesate/",
+    "imagini": [
+        {
+            "cale_imagine": "securitate.jpeg",
+            "titlu": "Computer Security",
+            "descriere": "Protectia sistemelor informatice.",
+            "sfert_ora": "1",
+            "autor": "Intel Free Press",
+            "licenta": "CC BY 2.0",
+            "link_licenta": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Computer_Security.jpg",
+            "modificari": "Redimensionare si decupare"
+        },
+        {
+            "cale_imagine": "analytics.jpg",
+            "titlu": "Analiza datelor",
+            "descriere": "Analiza informatiilor digitale.",
+            "sfert_ora": "1"
+        },
+        {
+            "cale_imagine": "code.jpg",
+            "titlu": "Cod informatic",
+            "descriere": "Reprezentarea informatiilor prin cod.",
+            "sfert_ora": "1"
+        },
+        {
+            "cale_imagine": "criptare.jpg",
+            "titlu": "Criptarea datelor",
+            "descriere": "Protejarea informatiilor confidentiale.",
+            "sfert_ora": "2"
+        },
+        {
+            "cale_imagine": "hacker.jpg",
+            "titlu": "Hacker",
+            "descriere": "Amenintari din mediul digital.",
+            "sfert_ora": "2"
+        },
+        {
+            "cale_imagine": "hacking.jpg",
+            "titlu": "Hacking",
+            "descriere": "Tehnici de analiza a sistemelor informatice.",
+            "sfert_ora": "2"
+        },
+        {
+            "cale_imagine": "matrix.jpg",
+            "titlu": "Matrix",
+            "descriere": "Reprezentarea mediului digital.",
+            "sfert_ora": "3"
+        },
+        {
+            "cale_imagine": "phishing.jpeg",
+            "titlu": "Detectarea phishingului",
+            "descriere": "Exemplu de identificare a unui atac phishing.",
+            "sfert_ora": "3",
+            "autor": "Strizivojna",
+            "licenta": "CC BY-SA 4.0",
+            "link_licenta": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Delphish_certain_phishing.jpg",
+            "modificari": "Redimensionare si decupare"
+        },
+        {
+            "cale_imagine": "programare.jpg",
+            "titlu": "Programare",
+            "descriere": "Dezvoltarea aplicatiilor informatice.",
+            "sfert_ora": "3"
+        },
+        {
+            "cale_imagine": "robot.jpg",
+            "titlu": "Inteligenta artificiala",
+            "descriere": "Utilizarea inteligentei artificiale in tehnologie.",
+            "sfert_ora": "4"
+        },
+        {
+            "cale_imagine": "security.jpg",
+            "titlu": "Protectie digitala",
+            "descriere": "Securizarea infrastructurii IT.",
+            "sfert_ora": "4"
+        }
+    ]
+}

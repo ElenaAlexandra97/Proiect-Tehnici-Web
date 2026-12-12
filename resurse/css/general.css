@@ -686,3 +686,223 @@ main a:hover {
 main a:active {
     border: 1px solid var(--culoare-principala);
 }
+
+/* Efect CSS - separator cu balonase */
+.separator-balonase {
+    width: 100%;
+    height: 2.5rem;
+    border: none;
+    margin: 1.5rem auto;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 65%,
+            var(--culoare-principala) 0.6rem,
+            transparent 0.7rem
+        ),
+        radial-gradient(
+            circle at 50% 30%,
+            var(--culoare-rand-impar) 0.4rem,
+            transparent 0.5rem
+        ),
+        radial-gradient(
+            circle at 80% 75%,
+            var(--culoare-highlight) 0.7rem,
+            transparent 0.8rem
+        );
+
+    background-size: 7rem 2.5rem;
+    background-repeat: repeat-x;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 15%,
+        black 85%,
+        transparent 100%
+    );
+}
+
+/* Efect CSS - Duotone */
+#imagine-duotone {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    margin: 1rem auto;
+
+    background-image: url("/resurse/image/duotone.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#imagine-duotone::before,
+#imagine-duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+/* Pseudoelementul care vine din stanga */
+#imagine-duotone::before {
+    background-color: var(--culoare-principala);
+    mix-blend-mode: multiply;
+    transform: translateX(-100%);
+}
+
+/* Pseudoelementul care vine din dreapta */
+#imagine-duotone::after {
+    background-color: var(--culoare-rand-impar);
+    mix-blend-mode: lighten;
+    transform: translateX(100%);
+}
+
+/* Aplicarea efectului duotone la hover */
+#imagine-duotone:hover::before,
+#imagine-duotone:hover::after {
+    transform: translateX(0);
+}
+
+/* Efect CSS - Reflexie text */
+.text-reflexie {
+    position: relative;
+    width: fit-content;
+    line-height: 1.2;
+    margin-bottom: 4rem;
+}
+
+.text-reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    transform-origin: top;
+    transform: scaleY(-0.4) translateY(-100%) skewX(30deg);
+
+    filter: blur(1px);
+    opacity: 0.4;
+    color: var(--culoare-text);
+
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+
+/* Alungirea reflexiei la hover */
+.text-reflexie:hover::after {
+    transform: scaleY(-0.9) translateY(-100%) skewX(30deg);
+}
+
+/* Efect CSS - Stilizarea textului selectat */
+::selection {
+    background-color: var(--culoare-rand-impar);
+    color: var(--culoare-background);
+}
+/* Efect CSS - Text care se deplaseaza */
+.container-text-animat {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--culoare-background);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+    padding: 0.8rem 0;
+}
+
+.text-animat {
+    display: inline-block;
+    width: max-content;
+    white-space: nowrap;
+    padding-left: 100%;
+    margin: 0;
+    color: var(--culoare-rand-impar);
+
+    animation: deplasare-text 15s linear infinite;
+}
+
+@keyframes deplasare-text {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+#galerie-statica {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    padding: var(--padding-zone);
+    margin: 2rem auto;
+}
+
+#grid-galerie {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Pozitionarea imaginilor pe ecran mare */
+@media screen and (min-width: 1001px) {
+    #grid-galerie figure:nth-child(5),
+    #grid-galerie figure:nth-child(7) {
+        grid-column: 3;
+    }
+}
+
+#grid-galerie figure {
+    margin: 0;
+    min-width: 0;
+    text-align: center;
+}
+
+#grid-galerie picture {
+    display: block;
+}
+
+#grid-galerie img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--culoare-border);
+    transition: transform 1.2s, border-width 1.2s;
+}
+
+#grid-galerie figure:hover img {
+    transform: scale(1.25) rotate(-10deg);
+    border-width: 6px;
+}
+
+#grid-galerie figure {
+    position: relative;
+}
+
+#grid-galerie figure:hover {
+    z-index: 2;
+}
+
+#grid-galerie figcaption {
+    padding: 0.5rem;
+}
+
+#grid-galerie {
+    counter-reset: contor-imagini;
+}
+
+#grid-galerie figure {
+    counter-increment: contor-imagini;
+}
+
+#grid-galerie figcaption strong::before {
+    content: counter(contor-imagini, upper-roman) ". ";
+    color: var(--culoare-rand-impar);
+    font-weight: bold;
+}

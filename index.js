@@ -1,9 +1,14 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const sass = require("sass");
+const sharp = require("sharp");
 
 const obGlobal = {
-    obErori: null
+    obErori: null,
+    obGalerie: null,
+    folderScss: path.join(__dirname, "resurse", "scss"),
+    folderCss: path.join(__dirname, "resurse", "css")
 };
 
 const server = express();
@@ -281,6 +286,114 @@ function initErori() {
 verificaErori();
 initErori();
 
+function initGalerie() {
+    const continut = fs.readFileSync(
+        path.join(__dirname, "galerie.json"),
+        "utf-8"
+    );
+
+    obGlobal.obGalerie = JSON.parse(continut);
+}
+
+function verificaGalerie() {
+    const folderGalerie = path.join(
+        __dirname,
+        obGlobal.obGalerie.cale_galerie
+    );
+
+    if (!fs.existsSync(folderGalerie) ||
+        !fs.statSync(folderGalerie).isDirectory()) {
+
+        console.error(
+            `[EROARE GALERIE] Directorul galeriei nu exista sau nu este un director valid: ${folderGalerie}`
+        );
+
+        return;
+    }
+
+    for (const imagine of obGlobal.obGalerie.imagini) {
+        const caleImagine = path.join(
+            folderGalerie,
+            imagine.cale_imagine
+        );
+
+        if (!fs.existsSync(caleImagine) ||
+            !fs.statSync(caleImagine).isFile()) {
+
+            console.error(
+                `[EROARE GALERIE] Fisierul "${imagine.cale_imagine}" nu exista sau nu este un fisier valid. Calea verificata: ${caleImagine}`
+            );
+        }
+    }
+}
+
+initGalerie();
+verificaGalerie();
+
+function obtineImaginiGalerie() {
+    const dataCurenta = new Date();
+
+    const minute = dataCurenta.getMinutes();
+
+    const sfertOra = Math.floor(minute / 15) + 1;
+
+    const imaginiSelectate = obGlobal.obGalerie.imagini
+        .filter(function (imagine) {
+            return Number(imagine.sfert_ora) === sfertOra;
+        })
+        .slice(0, 10);
+
+    return imaginiSelectate;
+}
+console.log("Total imagini JSON:", obGlobal.obGalerie.imagini.length);
+
+console.log("Imagini selectate:", obtineImaginiGalerie().length);
+
+console.log(obtineImaginiGalerie().map(img => img.cale_imagine));
+
+async function genereazaImaginiResponsive(imagini) {
+    const folderGalerie = path.join(
+        __dirname,
+        obGlobal.obGalerie.cale_galerie
+    );
+
+    const folderMediu = path.join(folderGalerie, "mediu");
+    const folderMic = path.join(folderGalerie, "mic");
+
+    fs.mkdirSync(folderMediu, { recursive: true });
+    fs.mkdirSync(folderMic, { recursive: true });
+
+    for (const imagine of imagini) {
+        const caleOriginala = path.join(
+            folderGalerie, imagine.cale_imagine
+        );
+
+        const caleMedie = path.join(
+            folderMediu, imagine.cale_imagine
+        );
+
+        const caleMica = path.join(
+            folderMic, imagine.cale_imagine
+        );
+
+        if (!fs.existsSync(caleMedie)) {
+            await sharp(caleOriginala)
+                .resize(360, 240)
+                .toFile(caleMedie);
+
+            console.log("[GALERIE] Imagine medie generata:", caleMedie);
+        }
+
+        if (!fs.existsSync(caleMica)) {
+            await sharp(caleOriginala)
+                .resize(240, 160)
+                .toFile(caleMica);
+
+            console.log("[GALERIE] Imagine mica generata:", caleMica);
+        }
+    }
+}
+
 // Functie generala pentru afisarea erorilor
 function afisareEroare(res, identificator, titlu, text, imagine) {
     const eroare = obGlobal.obErori.info_erori.find(
@@ -303,8 +416,38 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
 }
 
 // Rutele paginii principale
-server.get(["/", "/index", "/home"], function (req, res) {
-    res.render("pagini/index");
+server.get(["/", "/index", "/home"], async function (req, res) {
+    try {
+        const imagini = obtineImaginiGalerie();
+
+        await genereazaImaginiResponsive(imagini);
+
+        res.render("pagini/index", {
+            imaginiGalerie: imagini,
+            caleGalerie: obGlobal.obGalerie.cale_galerie
+        });
+
+    } catch (eroare) {
+        console.error("[EROARE GALERIE]", eroare);
+        afisareEroare(res);
+    }
+});
+
+server.get("/galerie", async function (req, res) {
+    try {
+        const imagini = obtineImaginiGalerie();
+
+        await genereazaImaginiResponsive(imagini);
+
+        res.render("pagini/galerie", {
+            imaginiGalerie: imagini,
+            caleGalerie: obGlobal.obGalerie.cale_galerie
+        });
+
+    } catch (eroare) {
+        console.error("[EROARE GALERIE]", eroare);
+        afisareEroare(res);
+    }
 });
 
 // Ruta pentru favicon
@@ -339,6 +482,69 @@ server.get("/*pagina", function (req, res) {
     );
 });
 
+function compileazaScss(caleScss, caleCss) {
+
+    // Construirea caii absolute pentru fisierul SCSS
+    if (!path.isAbsolute(caleScss)) {
+        caleScss = path.join(obGlobal.folderScss, caleScss);
+    }
+
+    // Generarea automata a numelui fisierului CSS
+    if (!caleCss) {
+        const numeFisier = path.basename(caleScss, ".scss");
+        caleCss = path.join(obGlobal.folderCss, numeFisier + ".css");
+    }
+
+    // Construirea caii absolute pentru fisierul CSS
+    if (!path.isAbsolute(caleCss)) {
+        caleCss = path.join(obGlobal.folderCss, caleCss);
+    }
+
+    // Salvarea fisierului CSS in backup
+    if (fs.existsSync(caleCss)) {
+        try {
+            const folderBackup = path.join(
+                __dirname, "backup", "resurse", "css"
+            );
+
+            fs.mkdirSync(folderBackup, { recursive: true });
+
+            const numeFisier = path.basename(caleCss, ".css");
+            const timestamp = Date.now();
+
+            const caleBackup = path.join(
+                folderBackup,
+                `${numeFisier}_${timestamp}.css`
+            );
+
+            fs.copyFileSync(caleCss, caleBackup);
+
+            console.log(`[BACKUP] Fisier salvat: ${caleBackup}`);
+
+        } catch (eroare) {
+            console.error(
+                `[EROARE BACKUP] Copierea fisierului "${caleCss}" a esuat: ${eroare.message}`
+            );
+
+            return;
+        }
+    }
+
+    // Compilarea fisierului SCSS
+    try {
+        const rezultat = sass.compile(caleScss);
+
+        fs.writeFileSync(caleCss, rezultat.css);
+
+        console.log(`[SCSS] Compilare reusita: ${caleScss} -> ${caleCss}`);
+
+    } catch (eroare) {
+        console.error(
+            `[EROARE SCSS] Compilarea fisierului "${caleScss}" a esuat: ${eroare.message}`
+        );
+    }
+}
+
 // Crearea automata a folderelor aplicatiei
 const vect_foldere = [
     "temp",
@@ -354,6 +560,28 @@ for (let folder of vect_foldere) {
         fs.mkdirSync(caleFolder);
     }
 }
+
+// Compilarea initiala a fisierelor SCSS
+const fisiereScss = fs.readdirSync(obGlobal.folderScss);
+
+for (const fisier of fisiereScss) {
+    if (path.extname(fisier) === ".scss") {
+        compileazaScss(fisier);
+    }
+}
+
+// Monitorizarea modificarilor fisierelor SCSS
+fs.watch(obGlobal.folderScss, function (eveniment, fisier) {
+    if (fisier && path.extname(fisier) === ".scss") {
+        const caleScss = path.join(obGlobal.folderScss, fisier);
+
+        if (fs.existsSync(caleScss) && fs.statSync(caleScss).isFile()) {
+            console.log(`[SCSS] Modificare detectata: ${fisier}`);
+
+            compileazaScss(caleScss);
+        }
+    }
+});
 
 // Pornirea serverului
 const port = 8080;

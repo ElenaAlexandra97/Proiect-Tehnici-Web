@@ -67,3 +67,12 @@ body *::after {
 .container-iframe {
     width: 100%;
 }
+
+.text-animat {
+    animation: deplasare-text 15s linear infinite;
+}
+
+#grid-galerie {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+}

@@ -1,0 +1,50 @@
+<section id="galerie-statica">
+    <h2>Galerie de imagini</h2>
+
+    <div id="grid-galerie">
+
+        <% for (const imagine of imaginiGalerie) { %>
+
+            <figure>
+                <picture>
+                    <source
+                        media="(max-width: 700px)"
+                        srcset="<%= caleGalerie %>mic/<%= imagine.cale_imagine %>">
+
+                    <source
+                        media="(max-width: 1000px)"
+                        srcset="<%= caleGalerie %>mediu/<%= imagine.cale_imagine %>">
+
+                    <img
+                        src="<%= caleGalerie %><%= imagine.cale_imagine %>"
+                        alt="<%= imagine.alt ?? imagine.cale_imagine %>"
+                        title="<%= imagine.descriere %>">
+                </picture>
+
+                <figcaption>
+                    <strong><%= imagine.titlu %></strong>
+                    <p><%= imagine.descriere %></p>
+
+                    <% if (imagine.autor) { %>
+                        <small>
+                            Autor:
+                            <a href="<%= imagine.sursa %>">
+                                <%= imagine.autor %>
+                            </a>
+                            |
+                            <a href="<%= imagine.link_licenta %>">
+                                <%= imagine.licenta %>
+                            </a>
+
+                            <% if (imagine.modificari) { %>
+                                | <%= imagine.modificari %>
+                            <% } %>
+                        </small>
+                    <% } %>
+                </figcaption>
+            </figure>
+
+        <% } %>
+
+    </div>
+</section>
