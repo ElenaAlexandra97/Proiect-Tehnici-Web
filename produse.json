@@ -1,0 +1,144 @@
+
+{
+    "produse": [
+        {
+            "id": "fundamente-securitate",
+            "denumire": "Fundamente de securitate cibernetica",
+            "categorie": "Securitate IT",
+            "nivel": "Incepator",
+            "durata": 20,
+            "pret": 350,
+            "imagine": "image/galerie/procesate/securitate.jpeg",
+            "descriere": "Curs introductiv despre principiile securitatii cibernetice, amenintarile digitale si metodele de protectie a informatiilor.",
+            "programa": [
+                "Introducere in securitatea cibernetica",
+                "Tipuri de amenintari informatice",
+                "Protectia datelor personale",
+                "Parole si autentificare securizata"
+            ],
+            "competente": [
+                "Identificarea amenintarilor informatice",
+                "Aplicarea masurilor de securitate de baza",
+                "Protejarea informatiilor personale"
+            ],
+            "cerinte": "Nu sunt necesare cunostinte tehnice anterioare.",
+            "certificare": "Certificat de participare CyberSpace Academy"
+        },
+        {
+            "id": "ethical-hacking",
+            "denumire": "Ethical Hacking",
+            "categorie": "Hacking etic",
+            "nivel": "Avansat",
+            "durata": 40,
+            "pret": 600,
+            "imagine": "image/galerie/procesate/hacking.jpg",
+            "descriere": "Curs despre tehnici de testare autorizata a securitatii sistemelor informatice si identificarea vulnerabilitatilor.",
+            "programa": [
+                "Principiile hackingului etic",
+                "Identificarea vulnerabilitatilor",
+                "Testarea securitatii aplicatiilor",
+                "Redactarea rapoartelor de securitate"
+            ],
+            "competente": [
+                "Identificarea vulnerabilitatilor",
+                "Intelegerea metodologiilor de testare",
+                "Documentarea problemelor de securitate"
+            ],
+            "cerinte": "Sunt recomandate cunostinte de retele si sisteme de operare.",
+            "certificare": "Certificat de absolvire CyberSpace Academy"
+        },
+        {
+            "id": "protectie-phishing",
+            "denumire": "Protectie impotriva phishingului",
+            "categorie": "Prevenire",
+            "nivel": "Intermediar",
+            "durata": 15,
+            "pret": 250,
+            "imagine": "image/galerie/procesate/phishing.jpeg",
+            "descriere": "Curs dedicat recunoasterii mesajelor frauduloase si prevenirii atacurilor de tip phishing.",
+            "programa": [
+                "Ce este phishingul",
+                "Metode de inginerie sociala",
+                "Identificarea mesajelor suspecte",
+                "Masuri de prevenire"
+            ],
+            "competente": [
+                "Recunoasterea tentativelor de phishing",
+                "Analizarea mesajelor suspecte",
+                "Aplicarea masurilor de protectie"
+            ],
+            "cerinte": "Nu sunt necesare cunostinte tehnice avansate.",
+            "certificare": "Certificat de participare CyberSpace Academy"
+        },
+        {
+            "id": "securitatea-retelelor",
+            "denumire": "Securitatea retelelor",
+            "categorie": "Securitate IT",
+            "nivel": "Intermediar",
+            "durata": 30,
+            "pret": 450,
+            "imagine": "image/galerie/procesate/security.jpg",
+            "descriere": "Curs despre protejarea infrastructurilor de retea si identificarea riscurilor de securitate.",
+            "programa": [
+                "Arhitectura retelelor",
+                "Protocoale de comunicatie",
+                "Firewall si segmentare",
+                "Monitorizarea traficului de retea"
+            ],
+            "competente": [
+                "Intelegerea riscurilor de retea",
+                "Configurarea masurilor de protectie",
+                "Monitorizarea comunicatiilor"
+            ],
+            "cerinte": "Sunt recomandate cunostinte de baza despre retele.",
+            "certificare": "Certificat de absolvire CyberSpace Academy"
+        },
+        {
+            "id": "securitate-linux",
+            "denumire": "Administrarea securitatii Linux",
+            "categorie": "Administrare sisteme",
+            "nivel": "Avansat",
+            "durata": 35,
+            "pret": 550,
+            "imagine": "image/galerie/procesate/code.jpg",
+            "descriere": "Curs despre securizarea sistemelor Linux, gestionarea utilizatorilor si administrarea permisiunilor.",
+            "programa": [
+                "Administrarea utilizatorilor si grupurilor",
+                "Permisiuni si drepturi de acces",
+                "Configurarea firewallului",
+                "Monitorizarea jurnalelor de sistem"
+            ],
+            "competente": [
+                "Securizarea unui sistem Linux",
+                "Gestionarea drepturilor de acces",
+                "Analizarea jurnalelor de sistem"
+            ],
+            "cerinte": "Sunt necesare cunostinte de baza de Linux.",
+            "certificare": "Certificat de absolvire CyberSpace Academy"
+        },
+        {
+            "id": "protectia-datelor-criptografie",
+            "denumire": "Protectia datelor si criptografie",
+            "categorie": "Protectia datelor",
+            "nivel": "Intermediar",
+            "durata": 25,
+            "pret": 400,
+            "imagine": "image/galerie/procesate/criptare.jpg",
+            "descriere": "Curs despre metodele de criptare si protejarea informatiilor impotriva accesului neautorizat.",
+            "programa": [
+                "Principiile criptografiei",
+                "Criptare simetrica si asimetrica",
+                "Certificate digitale",
+                "Protectia datelor stocate si transmise"
+            ],
+            "competente": [
+                "Intelegerea metodelor de criptare",
+                "Identificarea riscurilor privind datele",
+                "Aplicarea principiilor de protectie a informatiilor"
+            ],
+            "cerinte": "Sunt recomandate cunostinte IT de baza.",
+            "certificare": "Certificat de participare CyberSpace Academy"
+        }
+    ]
+}
+

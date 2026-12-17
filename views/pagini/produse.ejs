@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head") %>
+    <title>Cursuri de securitate cibernetică</title>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <section class="container-produse">
+            <h1>Cursurile noastre</h1>
+            <p>Alege cursul potrivit pentru dezvoltarea competențelor tale în securitate cibernetică.</p>
+
+            <div class="filtre-produse">
+    <label for="filtru-categorie">Categorie:</label>
+    <select id="filtru-categorie">
+        <option value="">Toate categoriile</option>
+        <% [...new Set(produse.map(p => p.categorie))].forEach(categorie => { %>
+            <option value="<%= categorie %>"><%= categorie %></option>
+        <% }); %>
+    </select>
+
+    <label for="filtru-nivel">Nivel:</label>
+    <select id="filtru-nivel">
+        <option value="">Toate nivelurile</option>
+        <% [...new Set(produse.map(p => p.nivel))].forEach(nivel => { %>
+            <option value="<%= nivel %>"><%= nivel %></option>
+        <% }); %>
+    </select>
+
+    <label for="sortare-produse">Sortare:</label>
+    <select id="sortare-produse">
+        <option value="">Implicit</option>
+        <option value="pret-asc">Preț crescător</option>
+        <option value="pret-desc">Preț descrescător</option>
+        <option value="durata-asc">Durată crescătoare</option>
+        <option value="durata-desc">Durată descrescătoare</option>
+    </select>
+</div>
+
+            <div class="lista-produse">
+              <% produse.forEach(function(produs, index) { %>
+    <article class="produs"
+         data-index="<%= index %>"
+        data-categorie="<%= produs.categorie %>"
+        data-nivel="<%= produs.nivel %>"
+        data-pret="<%= produs.pret %>"
+        data-durata="<%= produs.durata %>">
+            <img
+                src="/resurse/<%= produs.imagine %>"
+                alt="<%= produs.denumire %>"
+                class="imagine-produs"
+            >
+
+            <h2><%= produs.denumire %></h2>
+
+                        <p><strong>Categorie:</strong> <%= produs.categorie %></p>
+                        <p><strong>Nivel:</strong> <%= produs.nivel %></p>
+                        <p><strong>Durată:</strong> <%= produs.durata %> ore</p>
+                        <p><strong>Preț:</strong> <%= produs.pret %> lei</p>
+
+                        <a href="/produs/<%= produs.id %>">
+                            Vezi detalii
+                        </a>
+                    </article>
+                <% }); %>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    const filtruCategorie = document.getElementById("filtru-categorie");
+    const filtruNivel = document.getElementById("filtru-nivel");
+    const sortareProduse = document.getElementById("sortare-produse");
+    const listaProduse = document.querySelector(".lista-produse");
+
+    const ordineaInitiala = Array.from(
+    listaProduse.querySelectorAll(".produs")
+);
+
+    function aplicaFiltre() {
+        const categorieSelectata = filtruCategorie.value;
+        const nivelSelectat = filtruNivel.value;
+        const sortareSelectata = sortareProduse.value;
+
+        const produse = Array.from(listaProduse.querySelectorAll(".produs"));
+
+        produse.forEach(produs => {
+            const categorie = produs.dataset.categorie;
+            const nivel = produs.dataset.nivel;
+
+            produs.style.display =
+                (!categorieSelectata || categorie === categorieSelectata) &&
+                (!nivelSelectat || nivel === nivelSelectat)
+                    ? ""
+                    : "none";
+        });
+
+        const produseVizibile = produse.filter(
+            produs => produs.style.display !== "none"
+        );
+
+        produseVizibile.sort((a, b) => {
+            const pretA = Number(a.dataset.pret);
+            const pretB = Number(b.dataset.pret);
+            const durataA = Number(a.dataset.durata);
+            const durataB = Number(b.dataset.durata);
+
+            switch (sortareSelectata) {
+                case "pret-asc":
+                    return pretA - pretB;
+                case "pret-desc":
+                    return pretB - pretA;
+                case "durata-asc":
+                    return durataA - durataB;
+                case "durata-desc":
+                    return durataB - durataA;
+                default:
+                    return Number(a.dataset.index) - Number(b.dataset.index);
+            }
+        });
+
+        produseVizibile.forEach(produs => listaProduse.appendChild(produs));
+    }
+
+    filtruCategorie.addEventListener("change", aplicaFiltre);
+    filtruNivel.addEventListener("change", aplicaFiltre);
+    sortareProduse.addEventListener("change", aplicaFiltre);
+</script>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>
+

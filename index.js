@@ -3,10 +3,12 @@ const fs = require("fs");
 const path = require("path");
 const sass = require("sass");
 const sharp = require("sharp");
+const pool = require("./config/db");
 
 const obGlobal = {
     obErori: null,
     obGalerie: null,
+    obProduse: null,
     folderScss: path.join(__dirname, "resurse", "scss"),
     folderCss: path.join(__dirname, "resurse", "css")
 };
@@ -286,6 +288,20 @@ function initErori() {
 verificaErori();
 initErori();
 
+function initProduse() {
+    try {
+        const caleFisier = path.join(__dirname, "produse.json");
+        const continut = fs.readFileSync(caleFisier, "utf8");
+
+        obGlobal.obProduse = JSON.parse(continut);
+
+        console.log(`[PRODUSE] Au fost incarcate ${obGlobal.obProduse.produse.length} produse.`);
+    } catch (eroare) {
+        console.error("[EROARE PRODUSE] Nu s-a putut incarca fisierul produse.json:", eroare);
+        obGlobal.obProduse = { produse: [] };
+    }
+}
+
 function initGalerie() {
     const continut = fs.readFileSync(
         path.join(__dirname, "galerie.json"),
@@ -329,6 +345,7 @@ function verificaGalerie() {
 
 initGalerie();
 verificaGalerie();
+initProduse();
 
 function obtineImaginiGalerie() {
     const dataCurenta = new Date();
@@ -450,11 +467,31 @@ server.get("/galerie", async function (req, res) {
     }
 });
 
+server.get("/produse", function (req, res) {
+    res.render("pagini/produse", {
+        produse: obGlobal.obProduse.produse
+    });
+});
+
 // Ruta pentru favicon
 server.get("/favicon.ico", function (req, res) {
     res.sendFile(
         path.join(__dirname, "resurse", "ico", "favicon.ico")
     );
+});
+
+server.get("/produs/:id", function (req, res) {
+    const produs = obGlobal.obProduse.produse.find(function (p) {
+        return p.id === req.params.id;
+    });
+
+    if (!produs) {
+        return afisareEroare(res, 404);
+    }
+
+    res.render("pagini/produs", {
+        produs: produs
+    });
 });
 
 // Ruta generala pentru randarea paginilor

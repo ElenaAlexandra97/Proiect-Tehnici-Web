@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head") %>
+    <title><%= produs.denumire %> - CyberSpace Academy</title>
+</head>
+<body>
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <section class="detalii-produs">
+
+            <h1><%= produs.denumire %></h1>
+
+            <img
+                src="/resurse/<%= produs.imagine %>"
+                alt="<%= produs.denumire %>"
+                class="imagine-produs"
+            >
+
+            <h2>Informații generale</h2>
+
+            <p><strong>Categorie:</strong> <%= produs.categorie %></p>
+            <p><strong>Nivel:</strong> <%= produs.nivel %></p>
+            <p><strong>Durată:</strong> <%= produs.durata %> ore</p>
+            <p><strong>Preț:</strong> <%= produs.pret %> lei</p>
+
+            <h2>Descriere</h2>
+            <p><%= produs.descriere %></p>
+
+            <h2>Programa cursului</h2>
+            <ul>
+                <% produs.programa.forEach(function(element) { %>
+                    <li><%= element %></li>
+                <% }); %>
+            </ul>
+
+            <h2>Competențe dobândite</h2>
+            <ul>
+                <% produs.competente.forEach(function(element) { %>
+                    <li><%= element %></li>
+                <% }); %>
+            </ul>
+
+            <h2>Cerințe preliminare</h2>
+            <p><%= produs.cerinte %></p>
+
+            <h2>Certificare</h2>
+            <p><%= produs.certificare %></p>
+
+            <a href="/produse">Înapoi la lista cursurilor</a>
+
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+</body>
+</html>
+
