@@ -663,7 +663,9 @@ function compileazaScss(caleScss, caleCss) {
 
     // Compilarea fisierului SCSS
     try {
-        const rezultat = sass.compile(caleScss);
+        const rezultat = sass.compile(caleScss, {
+            silenceDeprecations: ["import"]
+        });
 
         fs.writeFileSync(caleCss, rezultat.css);
 

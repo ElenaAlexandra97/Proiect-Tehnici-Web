@@ -1,63 +1,44 @@
 
 // Personalizarea culorilor Bootstrap
-$primary: #2563EB;
-$secondary: #3E4452;
-
-// Culorile textului si fundalului
-$body-color: #FFFFFF;
-$body-bg: #2B2D33;
-$headings-color: #A8C5FF;
-
-// Dimensiunile ecranelor
-$grid-breakpoints: (
-    xs: 0,
-    sm: 576px,
-    md: 701px,
-    lg: 1001px,
-    xl: 1200px,
-    xxl: 1400px
+@use "../../node_modules/bootstrap/scss/bootstrap" as * with (
+    $primary: #2563EB,
+    $secondary: #3E4452,
+    $body-color: #FFFFFF,
+    $body-bg: #2B2D33,
+    $headings-color: #A8C5FF,
+    $grid-breakpoints: (
+        xs: 0,
+        sm: 576px,
+        md: 701px,
+        lg: 1001px,
+        xl: 1200px,
+        xxl: 1400px
+    ),
+    $border-radius: 0.7rem,
+    $border-radius-sm: 0.4rem,
+    $border-radius-lg: 1rem,
+    $border-width: 2px,
+    $h1-font-size: 2.5rem,
+    $h2-font-size: 1.8rem,
+    $h3-font-size: 1.4rem,
+    $h4-font-size: 1.2rem,
+    $h5-font-size: 1.1rem,
+    $h6-font-size: 1rem,
+    $font-family-sans-serif: ("Roboto", Arial, sans-serif),
+    $btn-padding-x: 1.2rem,
+    $btn-padding-y: 0.6rem,
+    $form-range-thumb-width: 1.5rem,
+    $form-range-thumb-height: 1.5rem,
+    $form-range-thumb-bg: #2563EB,
+    $form-range-track-bg: #3E4452,
+    $form-range-track-height: 0.5rem,
+    $form-range-thumb-border: 0,
+    $form-range-thumb-focus-box-shadow: 0 0 0 1px rgba(#2563EB, 0.25)
 );
 
-// Personalizarea razelor si grosimii borderului
-$border-radius: 0.7rem;
-$border-radius-sm: 0.4rem;
-$border-radius-lg: 1rem;
-$border-width: 2px;
-
-// Dimensiunile headingurilor
-$h1-font-size: 2.5rem;
-$h2-font-size: 1.8rem;
-$h3-font-size: 1.4rem;
-$h4-font-size: 1.2rem;
-$h5-font-size: 1.1rem;
-$h6-font-size: 1rem;
-
-// Familia de font implicita
-$font-family-sans-serif: "Roboto", Arial, sans-serif;
-
-// Butoane
-$btn-padding-x: 1.2rem;
-$btn-padding-y: 0.6rem;
-
-// Slider range
-// html font-size = 16px
-// 150% = 24px
-$form-range-thumb-width: 1.5rem;
-$form-range-thumb-height: 1.5rem;
-$form-range-thumb-bg: $primary;
-$form-range-track-bg: $secondary;
-$form-range-track-height: 0.5rem;
-$form-range-thumb-border: 0;
-$form-range-thumb-focus-box-shadow: 0 0 0 1px rgba($primary, 0.25);
-
-// Bootstrap Icons
-$bootstrap-icons-font-dir: "../../node_modules/bootstrap-icons/font/fonts";
-
-// Import Bootstrap
-@import "../../node_modules/bootstrap/scss/bootstrap";
-
-// Import Bootstrap Icons
-@import "../../node_modules/bootstrap-icons/font/bootstrap-icons";
+@use "../../node_modules/bootstrap-icons/font/bootstrap-icons" as * with (
+    $bootstrap-icons-font-dir: "../../node_modules/bootstrap-icons/font/fonts"
+);
 
 // Organizarea filtrelor
 .filtre-produse .filtru {
