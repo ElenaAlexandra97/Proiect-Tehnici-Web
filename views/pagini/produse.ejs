@@ -12,124 +12,736 @@
             <h1>Cursurile noastre</h1>
             <p>Alege cursul potrivit pentru dezvoltarea competențelor tale în securitate cibernetică.</p>
 
-            <div class="filtre-produse">
-    <label for="filtru-categorie">Categorie:</label>
-    <select id="filtru-categorie">
-        <option value="">Toate categoriile</option>
-        <% [...new Set(produse.map(p => p.categorie))].forEach(categorie => { %>
-            <option value="<%= categorie %>"><%= categorie %></option>
-        <% }); %>
-    </select>
+            <section class="filtre-produse">
+                <h2>Filtrare cursuri</h2>
 
-    <label for="filtru-nivel">Nivel:</label>
-    <select id="filtru-nivel">
-        <option value="">Toate nivelurile</option>
-        <% [...new Set(produse.map(p => p.nivel))].forEach(nivel => { %>
-            <option value="<%= nivel %>"><%= nivel %></option>
-        <% }); %>
-    </select>
+                <div class="row g-3">
 
-    <label for="sortare-produse">Sortare:</label>
-    <select id="sortare-produse">
-        <option value="">Implicit</option>
-        <option value="pret-asc">Preț crescător</option>
-        <option value="pret-desc">Preț descrescător</option>
-        <option value="durata-asc">Durată crescătoare</option>
-        <option value="durata-desc">Durată descrescătoare</option>
-    </select>
-</div>
+                    <!-- Filtru text: nume -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="filtru-nume" class="form-label">
+                                Caută după nume:
+                            </label>
 
+                            <input
+                                type="text"
+                                id="filtru-nume"
+                                class="form-control"
+                                maxlength="<%= optiuniFiltre.lungime_maxima_nume + 1 %>"
+                                placeholder="Exemplu: <%= optiuniFiltre.exemplu_nume %>"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Range: pret minim -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="pret-minim" class="form-label">
+                                Preț minim:
+                            </label>
+
+                            <span id="valoare-pret-minim">
+                                (<%= Math.floor(optiuniFiltre.pret_minim) %> lei)
+                            </span>
+
+                            <input
+                                type="range"
+                                id="pret-minim"
+                                class="form-range"
+                                min="<%= Math.floor(optiuniFiltre.pret_minim) %>"
+                                max="<%= Math.ceil(optiuniFiltre.pret_maxim) %>"
+                                value="<%= Math.floor(optiuniFiltre.pret_minim) %>"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Range: pret maxim -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="pret-maxim" class="form-label">
+                                Preț maxim:
+                            </label>
+
+                            <span id="valoare-pret-maxim">
+                                (<%= Math.ceil(optiuniFiltre.pret_maxim) %> lei)
+                            </span>
+
+                            <input
+                                type="range"
+                                id="pret-maxim"
+                                class="form-range"
+                                min="<%= Math.floor(optiuniFiltre.pret_minim) %>"
+                                max="<%= Math.ceil(optiuniFiltre.pret_maxim) %>"
+                                value="<%= Math.ceil(optiuniFiltre.pret_maxim) %>"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Datalist: durata -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="filtru-durata" class="form-label">
+                                Durata cursului:
+                            </label>
+
+                            <input
+                                type="number"
+                                id="filtru-durata"
+                                class="form-control"
+                                min="1"
+                                max="<%= optiuniFiltre.durata_maxima %>"
+                                list="lista-durate"
+                                placeholder="Durata în ore"
+                            >
+
+                            <datalist id="lista-durate">
+                                <% optiuniFiltre.durate.forEach(function(durata) { %>
+                                    <option value="<%= durata %>">
+                                <% }); %>
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <!-- Radio: format -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <fieldset class="filtru">
+                            <legend class="form-label">
+                                Formatul cursului:
+                            </legend>
+
+                            <div
+                                class="btn-group flex-wrap"
+                                role="group"
+                                aria-label="Formatul cursului"
+                            >
+                                <input
+                                    type="radio"
+                                    class="btn-check"
+                                    name="filtru-format"
+                                    id="format-oricare"
+                                    value=""
+                                    checked
+                                >
+
+                                <label
+                                    class="btn btn-outline-primary"
+                                    for="format-oricare"
+                                >
+                                    Oricare
+                                </label>
+
+                                <% optiuniFiltre.formate.forEach(function(format, index) { %>
+                                    <input
+                                        type="radio"
+                                        class="btn-check"
+                                        name="filtru-format"
+                                        id="format-<%= index %>"
+                                        value="<%= format %>"
+                                    >
+
+                                    <label
+                                        class="btn btn-outline-primary"
+                                        for="format-<%= index %>"
+                                    >
+                                        <%= format %>
+                                    </label>
+                                <% }); %>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Checkbox: certificare -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <div class="form-check">
+                                <input
+                                    type="checkbox"
+                                    id="filtru-certificare"
+                                    class="form-check-input"
+                                >
+
+                                <label
+                                    class="form-check-label"
+                                    for="filtru-certificare"
+                                >
+                                    Doar cursuri certificate
+                                    (<%= optiuniFiltre.numar_cursuri_certificate %> disponibile)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Textarea: descriere -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <div class="form-floating">
+                                <textarea
+                                    id="filtru-descriere"
+                                    class="form-control"
+                                    placeholder="Cuvinte din descriere"
+                                    maxlength="<%= optiuniFiltre.lungime_maxima_descriere %>"
+                                    style="height: 100px"
+                                ></textarea>
+
+                                <label for="filtru-descriere">
+                                    Cuvinte din descriere
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Select: nivel -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="filtru-nivel" class="form-label">
+                                Nivel:
+                            </label>
+
+                            <select
+                                id="filtru-nivel"
+                                class="form-select"
+                            >
+                                <option value="">Oricare</option>
+
+                                <% optiuniFiltre.niveluri.forEach(function(nivel) { %>
+                                    <option value="<%= nivel %>">
+                                        <%= nivel %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Select multiplu: instrumente -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="filtru">
+                            <label for="filtru-instrumente" class="form-label">
+                                Instrumente:
+                            </label>
+
+                            <select
+                                id="filtru-instrumente"
+                                class="form-select"
+                                multiple
+                            >
+                                <% optiuniFiltre.instrumente.forEach(function(instrument) { %>
+                                    <option value="<%= instrument %>">
+                                        <%= instrument %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Butoane -->
+                    <div class="col-12">
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+
+                            <button
+                                type="button"
+                                id="btn-filtreaza"
+                                class="btn btn-primary btn-sm"
+                                title="Filtrează"
+                            >
+                                <i class="bi bi-funnel" aria-hidden="true"></i>
+                                <span class="d-none d-sm-inline">Filtrează</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btn-reset"
+                                class="btn btn-secondary btn-sm"
+                                title="Resetează filtrele"
+                            >
+                                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                                <span class="d-none d-sm-inline">Resetează filtrele</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btn-sort-asc"
+                                class="btn btn-primary btn-sm"
+                                title="Sortare crescătoare"
+                            >
+                                <i class="bi bi-sort-alpha-down" aria-hidden="true"></i>
+                                <span class="d-none d-sm-inline">Sortare crescătoare</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btn-sort-desc"
+                                class="btn btn-primary btn-sm"
+                                title="Sortare descrescătoare"
+                            >
+                                <i class="bi bi-sort-alpha-up" aria-hidden="true"></i>
+                                <span class="d-none d-sm-inline">Sortare descrescătoare</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btn-calculeaza"
+                                class="btn btn-secondary btn-sm"
+                                title="Calculează prețurile"
+                            >
+                                <i class="bi bi-calculator" aria-hidden="true"></i>
+                                <span class="d-none d-sm-inline">Calculează prețurile</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Lista produselor -->
             <div class="lista-produse">
-              <% produse.forEach(function(produs, index) { %>
-    <article class="produs"
-         data-index="<%= index %>"
-        data-categorie="<%= produs.categorie %>"
-        data-nivel="<%= produs.nivel %>"
-        data-pret="<%= produs.pret %>"
-        data-durata="<%= produs.durata %>">
-            <img
-                src="/resurse/<%= produs.imagine %>"
-                alt="<%= produs.denumire %>"
-                class="imagine-produs"
-            >
+                <% produse.forEach(function(produs, index) { %>
 
-            <h2><%= produs.denumire %></h2>
+                    <article
+                        id="art<%= produs.id %>"
+                        class="produs <%= produs.categorie.replace(/\s+/g, '') %>"
+                        data-index="<%= index %>"
+                        data-nume="<%= produs.nume %>"
+                        data-descriere="<%= produs.descriere %>"
+                        data-categorie="<%= produs.categorie %>"
+                        data-format="<%= produs.format %>"
+                        data-nivel="<%= produs.nivel %>"
+                        data-pret="<%= produs.pret %>"
+                        data-durata="<%= produs.durata_ore %>"
+                        data-instrumente="<%= produs.instrumente %>"
+                        data-certificare="<%= produs.certificare %>"
+                    >
 
-                        <p><strong>Categorie:</strong> <%= produs.categorie %></p>
-                        <p><strong>Nivel:</strong> <%= produs.nivel %></p>
-                        <p><strong>Durată:</strong> <%= produs.durata %> ore</p>
-                        <p><strong>Preț:</strong> <%= produs.pret %> lei</p>
+                        <h2><%= produs.nume %></h2>
+
+                        <p class="categorie-produs">
+                            <strong>Categorie:</strong>
+                            <%= produs.categorie %>
+                        </p>
+
+                        <p class="descriere-produs">
+                            <%= produs.descriere %>
+                        </p>
+
+                        <div class="detalii-produs">
+
+                            <img
+                                src="/resurse/<%= produs.imagine %>"
+                                alt="<%= produs.nume %>"
+                                class="imagine-produs"
+                            >
+
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <th>Preț</th>
+                                        <td><%= produs.pret %> lei</td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Durată</th>
+                                        <td><%= produs.durata_ore %> ore</td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Nivel</th>
+                                        <td><%= produs.nivel %></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Instrumente</th>
+                                        <td><%= produs.instrumente %></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Data adăugării</th>
+                                        <td>
+                                            <%
+                                                const dataProdus = new Date(produs.data_adaugare);
+                                                const zi = dataProdus.getDate();
+                                                const luna = dataProdus.toLocaleDateString("ro-RO", { month: "long" });
+                                                const an = dataProdus.getFullYear();
+                                                const ziSaptamana = dataProdus.toLocaleDateString("ro-RO", { weekday: "long" });
+
+                                                const lunaFormatata = luna.charAt(0).toUpperCase() + luna.slice(1);
+                                                const ziSaptamanaFormatata = ziSaptamana.charAt(0).toUpperCase() + ziSaptamana.slice(1);
+                                            %>
+
+                                            <time datetime="<%= dataProdus.toISOString().slice(0, 10) %>">
+                                                <%= zi %>/<%= lunaFormatata %>/<%= an %> (<%= ziSaptamanaFormatata %>)
+                                            </time>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Certificare</th>
+                                        <td><%= produs.certificare ? "Da" : "Nu" %></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
 
                         <a href="/produs/<%= produs.id %>">
                             Vezi detalii
                         </a>
+
                     </article>
+
                 <% }); %>
             </div>
         </section>
     </main>
 
     <script>
-    const filtruCategorie = document.getElementById("filtru-categorie");
-    const filtruNivel = document.getElementById("filtru-nivel");
-    const sortareProduse = document.getElementById("sortare-produse");
-    const listaProduse = document.querySelector(".lista-produse");
+        // Preluam elementele din pagina
+        const listaProduse = document.querySelector(".lista-produse");
 
-    const ordineaInitiala = Array.from(
-    listaProduse.querySelectorAll(".produs")
-);
+        const filtruNume = document.getElementById("filtru-nume");
+        const pretMinim = document.getElementById("pret-minim");
+        const pretMaxim = document.getElementById("pret-maxim");
+        const filtruDurata = document.getElementById("filtru-durata");
+        const filtruDescriere = document.getElementById("filtru-descriere");
+        const filtruNivel = document.getElementById("filtru-nivel");
+        const filtruCertificare = document.getElementById("filtru-certificare");
+        const filtruInstrumente = document.getElementById("filtru-instrumente");
 
-    function aplicaFiltre() {
-        const categorieSelectata = filtruCategorie.value;
-        const nivelSelectat = filtruNivel.value;
-        const sortareSelectata = sortareProduse.value;
+        const btnFiltreaza = document.getElementById("btn-filtreaza");
+        const btnReset = document.getElementById("btn-reset");
+        const btnSortAsc = document.getElementById("btn-sort-asc");
+        const btnSortDesc = document.getElementById("btn-sort-desc");
+        const btnCalculeaza = document.getElementById("btn-calculeaza");
 
-        const produse = Array.from(listaProduse.querySelectorAll(".produs"));
+        // Limita descrierii este preluata din baza de date
+        const limitaDescriere = <%= optiuniFiltre.lungime_maxima_descriere %>;
 
-        produse.forEach(produs => {
-            const categorie = produs.dataset.categorie;
-            const nivel = produs.dataset.nivel;
-
-            produs.style.display =
-                (!categorieSelectata || categorie === categorieSelectata) &&
-                (!nivelSelectat || nivel === nivelSelectat)
-                    ? ""
-                    : "none";
-        });
-
-        const produseVizibile = produse.filter(
-            produs => produs.style.display !== "none"
+        // Retinem produsele si ordinea initiala
+        const produseInitiale = Array.from(
+            listaProduse.querySelectorAll(".produs")
         );
 
-        produseVizibile.sort((a, b) => {
-            const pretA = Number(a.dataset.pret);
-            const pretB = Number(b.dataset.pret);
-            const durataA = Number(a.dataset.durata);
-            const durataB = Number(b.dataset.durata);
+        let produseAfisate = [...produseInitiale];
+        let ordineSortare = "initial";
 
-            switch (sortareSelectata) {
-                case "pret-asc":
-                    return pretA - pretB;
-                case "pret-desc":
-                    return pretB - pretA;
-                case "durata-asc":
-                    return durataA - durataB;
-                case "durata-desc":
-                    return durataB - durataA;
-                default:
-                    return Number(a.dataset.index) - Number(b.dataset.index);
-            }
+        // Actualizam valorile afisate pentru intervalul de pret
+        pretMinim.addEventListener("input", function () {
+            document.getElementById("valoare-pret-minim").textContent =
+                `(${pretMinim.value} lei)`;
         });
 
-        produseVizibile.forEach(produs => listaProduse.appendChild(produs));
-    }
+        pretMaxim.addEventListener("input", function () {
+            document.getElementById("valoare-pret-maxim").textContent =
+                `(${pretMaxim.value} lei)`;
+        });
 
-    filtruCategorie.addEventListener("change", aplicaFiltre);
-    filtruNivel.addEventListener("change", aplicaFiltre);
-    sortareProduse.addEventListener("change", aplicaFiltre);
-</script>
+        // Functie pentru validarea campurilor
+        function valideazaCampuri() {
+            const nume = filtruNume.value.trim();
+            const durata = filtruDurata.value.trim();
+            const descriere = filtruDescriere.value.trim();
+
+            const valoarePretMinim = Number(pretMinim.value);
+            const valoarePretMaxim = Number(pretMaxim.value);
+
+            if (valoarePretMinim > valoarePretMaxim) {
+                alert("Prețul minim nu poate fi mai mare decât prețul maxim.");
+                return false;
+            }
+
+            if (durata && (!/^\d+$/.test(durata) || Number(durata) <= 0)) {
+                alert("Durata trebuie să fie un număr întreg pozitiv de ore.");
+                return false;
+            }
+
+            if (durata && Number(durata) > Number(filtruDurata.max)) {
+                alert("Durata depășește valoarea maximă disponibilă.");
+                return false;
+            }
+
+            // Numele poate contine cel mult un wildcard *
+            if ((nume.match(/\*/g) || []).length > 1) {
+                alert("Căutarea după nume poate conține un singur caracter *.");
+                return false;
+            }
+
+            // Acceptam litere, cifre, spatii si un singur *
+            if (!/^[\p{L}\p{N}\s*-]*$/u.test(nume)) {
+                alert("Numele conține caractere nepermise.");
+                return false;
+            }
+
+            // Verificam lungimea descrierii folosind limita din baza de date
+            const descriereInvalida = descriere.length > limitaDescriere;
+
+            filtruDescriere.classList.toggle("is-invalid", descriereInvalida);
+            filtruDescriere.setAttribute("aria-invalid", descriereInvalida);
+
+            if (descriereInvalida) {
+                alert(`Descrierea poate avea maximum ${limitaDescriere} caractere.`);
+                return false;
+            }
+
+            return true;
+        }
+
+        // Actualizam automat validarea textarea la modificarea textului
+        filtruDescriere.addEventListener("input", function () {
+            const descriereInvalida =
+                filtruDescriere.value.trim().length > limitaDescriere;
+
+            filtruDescriere.classList.toggle("is-invalid", descriereInvalida);
+            filtruDescriere.setAttribute("aria-invalid", descriereInvalida);
+        });
+
+        // Transformam cautarea cu wildcard intr-o expresie regulata
+        function creeazaRegex(cautare) {
+            const parti = cautare.toLocaleLowerCase("ro-RO").split("*");
+
+            if (parti.length === 1) {
+                return new RegExp(
+                    parti[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+                    "i"
+                );
+            }
+
+            const inceput = parti[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const sfarsit = parti[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+            return new RegExp("^" + inceput + ".*" + sfarsit + "$", "i");
+        }
+
+        // Functia principala de filtrare
+        function aplicaFiltre() {
+            if (!valideazaCampuri()) {
+                return;
+            }
+
+            const cautareNume = filtruNume.value.trim();
+            const regexNume = cautareNume ? creeazaRegex(cautareNume) : null;
+
+            const minPret = Number(pretMinim.value);
+            const maxPret = Number(pretMaxim.value);
+            const durata = filtruDurata.value.trim();
+            const descriere = filtruDescriere.value.trim().toLocaleLowerCase("ro-RO");
+            const nivel = filtruNivel.value;
+
+            const formatSelectat = document.querySelector(
+                'input[name="filtru-format"]:checked'
+            ).value;
+
+            const doarCertificate = filtruCertificare.checked;
+
+            const instrumenteSelectate = Array.from(
+                filtruInstrumente.selectedOptions
+            ).map(opt => opt.value);
+
+            produseAfisate = produseInitiale.filter(produs => {
+                const nume = produs.dataset.nume.toLocaleLowerCase("ro-RO");
+                const descriereProdus = produs.dataset.descriere.toLocaleLowerCase("ro-RO");
+                const pret = Number(produs.dataset.pret);
+                const durataProdus = Number(produs.dataset.durata);
+
+                const sePotrivesteNumele =
+                    !regexNume || regexNume.test(nume);
+
+                const sePotrivestePretul =
+                    pret >= minPret && pret <= maxPret;
+
+                const sePotrivesteDurata =
+                    !durata || durataProdus === Number(durata);
+
+                const sePotrivesteDescriere =
+                    !descriere || descriereProdus.includes(descriere);
+
+                const sePotrivesteNivelul =
+                    !nivel || produs.dataset.nivel === nivel;
+
+                const sePotrivesteFormatul =
+                    !formatSelectat || produs.dataset.format === formatSelectat;
+
+                const sePotrivesteCertificarea =
+                    !doarCertificate || produs.dataset.certificare === "true";
+
+                const instrumenteProdus = produs.dataset.instrumente
+                    .split(",")
+                    .map(item => item.trim());
+
+                const sePotrivescInstrumentele =
+                    instrumenteSelectate.length === 0 ||
+                    instrumenteSelectate.every(instrument =>
+                        instrumenteProdus.includes(instrument)
+                    );
+
+                return sePotrivesteNumele &&
+                    sePotrivestePretul &&
+                    sePotrivesteDurata &&
+                    sePotrivesteDescriere &&
+                    sePotrivesteNivelul &&
+                    sePotrivesteFormatul &&
+                    sePotrivesteCertificarea &&
+                    sePotrivescInstrumentele;
+            });
+
+            afiseazaProduse();
+        }
+
+        // Afisam produsele filtrate
+        function afiseazaProduse() {
+            produseInitiale.forEach(produs => {
+                produs.style.display = "none";
+            });
+
+            produseAfisate.forEach(produs => {
+                produs.style.display = "";
+                listaProduse.appendChild(produs);
+            });
+        }
+
+        // Aplicam filtrele
+        btnFiltreaza.addEventListener("click", aplicaFiltre);
+
+        // Sortare crescatoare dupa nume si lungimea descrierii
+        btnSortAsc.addEventListener("click", function () {
+            if (!valideazaCampuri()) {
+                return;
+            }
+
+            produseAfisate.sort(function (a, b) {
+                const comparatieNume = a.dataset.nume.localeCompare(
+                    b.dataset.nume,
+                    "ro"
+                );
+
+                if (comparatieNume !== 0) {
+                    return comparatieNume;
+                }
+
+                return a.dataset.descriere.length - b.dataset.descriere.length;
+            });
+
+            ordineSortare = "asc";
+            afiseazaProduse();
+        });
+
+        // Sortare descrescatoare dupa nume si lungimea descrierii
+        btnSortDesc.addEventListener("click", function () {
+            if (!valideazaCampuri()) {
+                return;
+            }
+
+            produseAfisate.sort(function (a, b) {
+                const comparatieNume = b.dataset.nume.localeCompare(
+                    a.dataset.nume,
+                    "ro"
+                );
+
+                if (comparatieNume !== 0) {
+                    return comparatieNume;
+                }
+
+                return b.dataset.descriere.length - a.dataset.descriere.length;
+            });
+
+            ordineSortare = "desc";
+            afiseazaProduse();
+        });
+
+        // Calculam statistici pentru preturile produselor afisate
+        btnCalculeaza.addEventListener("click", function () {
+            if (!valideazaCampuri()) {
+                return;
+            }
+
+            if (produseAfisate.length === 0) {
+                alert("Nu exista produse pentru calcul.");
+                return;
+            }
+
+            const preturi = produseAfisate.map(function (produs) {
+                return Number(produs.dataset.pret);
+            });
+
+            const suma = preturi.reduce(function (total, pret) {
+                return total + pret;
+            }, 0);
+
+            const media = suma / preturi.length;
+            const minim = Math.min(...preturi);
+            const maxim = Math.max(...preturi);
+
+            const rezultat = document.createElement("div");
+
+            rezultat.classList.add("rezultat-calcul");
+
+            rezultat.innerHTML = `
+                <strong>Statistici prețuri</strong>
+                <p>Număr produse: ${preturi.length}</p>
+                <p>Sumă: ${suma.toFixed(2)} lei</p>
+                <p>Medie: ${media.toFixed(2)} lei</p>
+                <p>Preț minim: ${minim.toFixed(2)} lei</p>
+                <p>Preț maxim: ${maxim.toFixed(2)} lei</p>
+            `;
+
+            document.body.appendChild(rezultat);
+
+            setTimeout(function () {
+                rezultat.remove();
+            }, 2000);
+        });
+
+        // Resetarea filtrelor si revenirea la ordinea initiala
+        btnReset.addEventListener("click", function () {
+            const confirmare = confirm(
+                "Sigur doresti sa resetezi toate filtrele si sortarea?"
+            );
+
+            if (!confirmare) {
+                return;
+            }
+
+            // Resetam campurile text
+            filtruNume.value = "";
+            filtruDurata.value = "";
+            filtruDescriere.value = "";
+
+            filtruDescriere.classList.remove("is-invalid");
+            filtruDescriere.setAttribute("aria-invalid", "false");
+
+            // Resetam intervalul de pret
+            pretMinim.value = pretMinim.min;
+            pretMaxim.value = pretMaxim.max;
+
+            document.getElementById("valoare-pret-minim").textContent =
+                `(${pretMinim.value} lei)`;
+
+            document.getElementById("valoare-pret-maxim").textContent =
+                `(${pretMaxim.value} lei)`;
+
+            // Resetam selectul pentru nivel
+            filtruNivel.value = "";
+
+            // Debifam certificarea
+            filtruCertificare.checked = false;
+
+            // Resetam formatul la Oricare
+            document.querySelector(
+                'input[name="filtru-format"][value=""]'
+            ).checked = true;
+
+            // Debifam toate instrumentele
+            Array.from(filtruInstrumente.options).forEach(function (optiune) {
+                optiune.selected = false;
+            });
+
+            // Revenim la toate produsele si ordinea initiala
+            produseAfisate = [...produseInitiale];
+            ordineSortare = "initial";
+
+            afiseazaProduse();
+        });
+    </script>
 
     <%- include("../fragmente/footer") %>
 </body>
 </html>
-

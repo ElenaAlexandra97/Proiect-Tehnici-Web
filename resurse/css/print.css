@@ -33,8 +33,9 @@
 /* ---------------- css-printare ---------------- */
 
 body {
-    background-color: white;
-    color: black;
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Banner pentru printare */
@@ -45,14 +46,14 @@ body {
     left: 15%;
 
     width: 70%;
-    border: 4px inset black;
+    border: 4px inset var(--culoare-border);
 
     padding: 0.5rem;
     margin: 0;
 
     text-align: center;
-    color: black;
-    background-color: white;
+    color: var(--culoare-text);
+    background-color: var(--culoare-card);
 }
 
 /* Ascunderea elementelor multimedia */
@@ -243,5 +244,6 @@ footer {
 }
 
 #watermark {
-    background-color: white !important;
+    background-color: var(--culoare-card) !important;
+    color: var(--culoare-text);
 }

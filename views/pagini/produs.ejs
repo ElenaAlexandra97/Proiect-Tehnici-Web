@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
     <%- include("../fragmente/head") %>
-    <title><%= produs.denumire %> - CyberSpace Academy</title>
+    <title><%= produs.nume %> - CyberSpace Academy</title>
 </head>
 <body>
     <%- include("../fragmente/header") %>
@@ -10,43 +11,49 @@
     <main>
         <section class="detalii-produs">
 
-            <h1><%= produs.denumire %></h1>
+            <h1><%= produs.nume %></h1>
 
             <img
                 src="/resurse/<%= produs.imagine %>"
-                alt="<%= produs.denumire %>"
+                alt="<%= produs.nume %>"
                 class="imagine-produs"
             >
 
             <h2>Informații generale</h2>
 
             <p><strong>Categorie:</strong> <%= produs.categorie %></p>
+            <p><strong>Format:</strong> <%= produs.format %></p>
             <p><strong>Nivel:</strong> <%= produs.nivel %></p>
-            <p><strong>Durată:</strong> <%= produs.durata %> ore</p>
+            <p><strong>Durată:</strong> <%= produs.durata_ore %> ore</p>
             <p><strong>Preț:</strong> <%= produs.pret %> lei</p>
 
             <h2>Descriere</h2>
             <p><%= produs.descriere %></p>
 
-            <h2>Programa cursului</h2>
-            <ul>
-                <% produs.programa.forEach(function(element) { %>
-                    <li><%= element %></li>
-                <% }); %>
-            </ul>
+            <h2>Instrumente utilizate</h2>
+            <p><%= produs.instrumente %></p>
 
-            <h2>Competențe dobândite</h2>
-            <ul>
-                <% produs.competente.forEach(function(element) { %>
-                    <li><%= element %></li>
-                <% }); %>
-            </ul>
+            <h2>Data adăugării</h2>
 
-            <h2>Cerințe preliminare</h2>
-            <p><%= produs.cerinte %></p>
+            <%
+                const dataProdus = new Date(produs.data_adaugare);
+                const zi = dataProdus.getDate();
+                const luna = dataProdus.toLocaleDateString("ro-RO", { month: "long" });
+                const an = dataProdus.getFullYear();
+                const ziSaptamana = dataProdus.toLocaleDateString("ro-RO", { weekday: "long" });
+
+                const lunaFormatata = luna.charAt(0).toUpperCase() + luna.slice(1);
+                const ziSaptamanaFormatata = ziSaptamana.charAt(0).toUpperCase() + ziSaptamana.slice(1);
+            %>
+
+            <p>
+                <time datetime="<%= dataProdus.toISOString().slice(0, 10) %>">
+                    <%= zi %>/<%= lunaFormatata %>/<%= an %> (<%= ziSaptamanaFormatata %>)
+                </time>
+            </p>
 
             <h2>Certificare</h2>
-            <p><%= produs.certificare %></p>
+            <p><%= produs.certificare ? "Da" : "Nu" %></p>
 
             <a href="/produse">Înapoi la lista cursurilor</a>
 
@@ -56,4 +63,3 @@
     <%- include("../fragmente/footer") %>
 </body>
 </html>
-

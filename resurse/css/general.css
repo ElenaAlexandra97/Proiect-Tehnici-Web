@@ -906,3 +906,67 @@ main a:active {
     color: var(--culoare-rand-impar);
     font-weight: bold;
 }
+
+html[data-theme="dark"] {
+    --culoare-fundal: #2B2D33;
+    --culoare-text: #FFFFFF;
+    --culoare-header: #1E2026;
+    --culoare-card: #363941;
+    --culoare-border: #555B66;
+}
+
+body {
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header {
+    background-color: var(--culoare-header);
+    color: var(--culoare-text);
+}
+
+/* Elemente care respecta tema activa */
+section,
+article,
+.card,
+.filtru {
+    background-color: var(--culoare-card);
+    color: var(--culoare-text);
+    border-color: var(--culoare-border);
+}
+
+/* Tabele */
+table {
+    color: var(--culoare-text);
+}
+
+/* Formulare */
+input,
+textarea,
+select {
+    color: var(--culoare-text);
+}
+
+/* Linkuri */
+html[data-theme="dark"] a {
+    color: #A8C5FF;
+}
+
+header hgroup,
+header hgroup h1,
+header hgroup p {
+    color: var(--culoare-text) !important;
+}
+
+/* Titlul si subtitlul headerului - tema Light */
+html[data-theme="light"] header hgroup h1,
+html[data-theme="light"] header hgroup p {
+    color: #34302A !important;
+}
+
+/* Titlul si subtitlul headerului - tema Dark */
+html[data-theme="dark"] header hgroup h1,
+html[data-theme="dark"] header hgroup p {
+    color: #FFFFFF !important;
+}

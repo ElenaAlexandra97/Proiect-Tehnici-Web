@@ -8,7 +8,6 @@ const pool = require("./config/db");
 const obGlobal = {
     obErori: null,
     obGalerie: null,
-    obProduse: null,
     folderScss: path.join(__dirname, "resurse", "scss"),
     folderCss: path.join(__dirname, "resurse", "css")
 };
@@ -67,6 +66,31 @@ server.use(
     "/resurse",
     express.static(path.join(__dirname, "resurse"))
 );
+
+// Preluarea categoriilor produselor din ENUM-ul PostgreSQL
+server.use(async function (req, res, next) {
+    try {
+        const rezultat = await pool.query(`
+            SELECT e.enumlabel AS categorie
+            FROM pg_type t
+            JOIN pg_enum e ON t.oid = e.enumtypid
+            WHERE t.typname = $1
+            ORDER BY e.enumsortorder
+        `, ["categorie_produs"]);
+
+        res.locals.categoriiProduse = rezultat.rows.map(
+            function (rand) {
+                return rand.categorie;
+            }
+        );
+
+    } catch (eroare) {
+        console.error("[EROARE CATEGORII]", eroare);
+        res.locals.categoriiProduse = [];
+    }
+
+    next();
+});
 
 // Verificarea fisierului JSON de erori
 function verificaErori() {
@@ -288,20 +312,6 @@ function initErori() {
 verificaErori();
 initErori();
 
-function initProduse() {
-    try {
-        const caleFisier = path.join(__dirname, "produse.json");
-        const continut = fs.readFileSync(caleFisier, "utf8");
-
-        obGlobal.obProduse = JSON.parse(continut);
-
-        console.log(`[PRODUSE] Au fost incarcate ${obGlobal.obProduse.produse.length} produse.`);
-    } catch (eroare) {
-        console.error("[EROARE PRODUSE] Nu s-a putut incarca fisierul produse.json:", eroare);
-        obGlobal.obProduse = { produse: [] };
-    }
-}
-
 function initGalerie() {
     const continut = fs.readFileSync(
         path.join(__dirname, "galerie.json"),
@@ -345,7 +355,7 @@ function verificaGalerie() {
 
 initGalerie();
 verificaGalerie();
-initProduse();
+
 
 function obtineImaginiGalerie() {
     const dataCurenta = new Date();
@@ -467,10 +477,81 @@ server.get("/galerie", async function (req, res) {
     }
 });
 
-server.get("/produse", function (req, res) {
-    res.render("pagini/produse", {
-        produse: obGlobal.obProduse.produse
-    });
+server.get("/produse", async function (req, res) {
+    try {
+        const categorie = req.query.categorie;
+        const categorii = res.locals.categoriiProduse;
+
+        let rezultat;
+
+        if (categorie) {
+            // Verificam daca categoria exista in ENUM-ul PostgreSQL
+            if (!categorii.includes(categorie)) {
+                return afisareEroare(res, 404);
+            }
+
+            rezultat = await pool.query(
+                "SELECT * FROM produse WHERE categorie = $1 ORDER BY id",
+                [categorie]
+            );
+        } else {
+            // Afisam toate produsele
+            rezultat = await pool.query(
+                "SELECT * FROM produse ORDER BY id"
+            );
+        }
+
+        const optiuniFiltre = await pool.query(`
+            SELECT
+                MIN(pret) AS pret_minim,
+                MAX(pret) AS pret_maxim,
+                MAX(CHAR_LENGTH(nume)) AS lungime_maxima_nume,
+                MAX(durata_ore) AS durata_maxima,
+                COUNT(*) FILTER (WHERE certificare = TRUE) AS numar_cursuri_certificate,
+                MAX(CHAR_LENGTH(descriere)) AS lungime_maxima_descriere,
+                (
+                    SELECT nume
+                    FROM produse
+                    ORDER BY id
+                    LIMIT 1
+                ) AS exemplu_nume,
+                ARRAY(
+                    SELECT DISTINCT durata_ore
+                    FROM produse
+                    ORDER BY durata_ore
+                ) AS durate,
+                ARRAY(
+                    SELECT DISTINCT format::text
+                    FROM produse
+                    ORDER BY format::text
+                ) AS formate,
+                ARRAY(
+                    SELECT DISTINCT nivel::text
+                    FROM produse
+                    ORDER BY nivel::text
+                ) AS niveluri,
+                ARRAY(
+                    SELECT instrument
+                    FROM (
+                        SELECT DISTINCT BTRIM(element) AS instrument
+                        FROM produse
+                        CROSS JOIN LATERAL UNNEST(
+                            STRING_TO_ARRAY(produse.instrumente, ',')
+                        ) AS element
+                    ) AS lista_instrumente
+                    ORDER BY instrument
+                ) AS instrumente
+            FROM produse
+        `);
+
+        res.render("pagini/produse", {
+            produse: rezultat.rows,
+            optiuniFiltre: optiuniFiltre.rows[0]
+        });
+    } catch (eroare) {
+        console.error("[EROARE PRODUSE]", eroare);
+        afisareEroare(res);
+    }
 });
 
 // Ruta pentru favicon
@@ -480,18 +561,31 @@ server.get("/favicon.ico", function (req, res) {
     );
 });
 
-server.get("/produs/:id", function (req, res) {
-    const produs = obGlobal.obProduse.produse.find(function (p) {
-        return p.id === req.params.id;
-    });
+server.get("/produs/:id", async function (req, res) {
+    try {
+        const id = Number(req.params.id);
 
-    if (!produs) {
-        return afisareEroare(res, 404);
+        if (!Number.isInteger(id) || id <= 0) {
+            return afisareEroare(res, 404);
+        }
+
+        const rezultat = await pool.query(
+            "SELECT * FROM produse WHERE id = $1",
+            [id]
+        );
+
+        if (rezultat.rows.length === 0) {
+            return afisareEroare(res, 404);
+        }
+
+        res.render("pagini/produs", {
+            produs: rezultat.rows[0]
+        });
+
+    } catch (eroare) {
+        console.error("[EROARE DETALII PRODUS]", eroare);
+        afisareEroare(res);
     }
-
-    res.render("pagini/produs", {
-        produs: produs
-    });
 });
 
 // Ruta generala pentru randarea paginilor

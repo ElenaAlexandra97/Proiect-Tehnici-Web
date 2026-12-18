@@ -1,7 +1,10 @@
 <header id="inceput">
 
     <hgroup>
-        <h1><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>CyberSpace Academy - Securitate cibernetica</h1>
+        <h1>
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            CyberSpace Academy - Securitate cibernetica
+        </h1>
         <p>Solutii pentru protejarea infrastructurii IT</p>
     </hgroup>
 
@@ -27,7 +30,7 @@
                 </a>
                 <ul>
                     <li><a href="/#despre">Despre CyberSpace Academy</a></li>
-                    <li><a href="/#servicii">Servicii de securitate IT</a></li>
+                    <li><a href="/#servicii">Servicii si cursuri</a></li>
                     <li><a href="/#atacuri">Atacuri cibernetice</a></li>
                     <li><a href="/#traininguri">Traininguri si cursuri</a></li>
                     <li><a href="/#videoclipuri">Videoclipuri educative</a></li>
@@ -91,15 +94,33 @@
                 </ul>
             </li>
 
+            <!-- Produse -->
+            <li>
+                <a href="/produse">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <span class="text-meniu">Produse</span>
+                </a>
+                <ul>
+                    <li><a href="/produse">Toate produsele</a></li>
+
+                    <% if (categoriiProduse) { %>
+                        <% categoriiProduse.forEach(function(categorie) { %>
+                            <li>
+                                <a href="/produse?categorie=<%= encodeURIComponent(categorie) %>">
+                                    <%= categorie %>
+                                </a>
+                            </li>
+                        <% }); %>
+                    <% } %>
+                </ul>
+            </li>
+
             <!-- Resurse -->
             <li>
                 <a href="#">
-                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                     <span class="text-meniu">Resurse</span>
                 </a>
-                <li>
-                <a href="/produse">Cursuri de securitate cibernetică</a>
-            </li>
                 <ul>
                     <li><a href="/galerie">Galerie de imagini</a></li>
                 </ul>
@@ -117,7 +138,53 @@
                 </ul>
             </li>
 
+            <!-- Schimbare tema -->
+            <li class="element-tema">
+                <div class="comutator-tema d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+
+                    <div class="form-check form-switch mb-0">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            role="switch"
+                            id="switch-tema"
+                            aria-label="Schimba tema site-ului"
+                        >
+                    </div>
+
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </div>
+            </li>
+
         </ul>
     </nav>
 
 </header>
+
+<script>
+    (function () {
+        const switchTema = document.getElementById("switch-tema");
+
+        if (!switchTema) {
+            console.error("Switch-ul pentru tema nu a fost gasit!");
+            return;
+        }
+
+        const temaSalvata = localStorage.getItem("tema") || "light";
+
+        document.documentElement.setAttribute("data-theme", temaSalvata);
+        document.documentElement.setAttribute("data-bs-theme", temaSalvata);
+
+        switchTema.checked = temaSalvata === "dark";
+
+        switchTema.addEventListener("change", function () {
+            const temaNoua = switchTema.checked ? "dark" : "light";
+
+            document.documentElement.setAttribute("data-theme", temaNoua);
+            document.documentElement.setAttribute("data-bs-theme", temaNoua);
+
+            localStorage.setItem("tema", temaNoua);
+        });
+    })();
+</script>
